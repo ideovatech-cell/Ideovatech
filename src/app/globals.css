@@ -1,0 +1,225 @@
+/* ==========================================================================
+   Global styles: design tokens, base elements and reusable utility classes.
+   Section-specific styles live next to each component as *.module.css.
+   ========================================================================== */
+
+/* 1. Design tokens -------------------------------------------------------- */
+:root {
+  /* Brand colours (never change between themes) */
+  --red: #b3261e;
+  --cream: #ede6d8;
+  --charcoal: #1c1c1c;
+  --charcoal-soft: #242424;
+  --paper-light: #f6f2ea;
+
+  /* Typography */
+  --font-display: "Big Shoulders Display", Impact, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.7, 0, 0.2, 1);
+
+  /* Layout */
+  --container: 1360px;
+  --gutter: clamp(16px, 4vw, 56px);
+}
+
+/* Theme colours: light is the default, add .dark to any block to invert it */
+:root,
+.light {
+  --bg: var(--cream);
+  --paper: var(--paper-light);
+  --ink: var(--charcoal);
+  --mute: rgba(28, 28, 28, 0.66);
+  --line: rgba(28, 28, 28, 0.16);
+}
+
+.dark {
+  --bg: var(--charcoal);
+  --paper: var(--charcoal-soft);
+  --ink: var(--cream);
+  --mute: rgba(237, 230, 216, 0.66);
+  --line: rgba(237, 230, 216, 0.16);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* 2. Base ------------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 3. Layout ---------------------------------------------------------------- */
+.wrap {
+  position: relative;
+  z-index: 2;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.sec {
+  padding: 130px 0;
+}
+
+.sec.pt-sm {
+  padding-top: 20px;
+}
+
+.sec.pt-md {
+  padding-top: 40px;
+}
+
+.sec.pb-md {
+  padding-bottom: 40px;
+}
+
+.grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 48px 28px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 32px;
+}
+
+/* 4. Typography ------------------------------------------------------------ */
+.disp {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+
+.h2 {
+  font-size: clamp(48px, 7.4vw, 112px);
+}
+
+.label {
+  color: var(--mute);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.label.red {
+  color: var(--red);
+}
+
+.lede {
+  max-width: 380px;
+  margin: 0;
+  color: var(--mute);
+  font-size: 15px;
+}
+
+/* 5. Controls -------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 26px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--red);
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.3s, gap 0.3s;
+}
+
+.btn:hover {
+  gap: 18px;
+  transform: translateY(-3px);
+}
+
+.btn.ink {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.btn.sm {
+  padding: 11px 22px;
+  font-size: 14px;
+}
+
+.ghost {
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  transition: opacity 0.3s;
+}
+
+.ghost:hover {
+  opacity: 0.6;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 6. Accessibility --------------------------------------------------------- */
+@media (max-width: 860px) {
+  .sec {
+    padding: 90px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,39 @@
+.band {
+  position: relative;
+  z-index: 3;
+  margin: 0 -3%;
+  overflow: hidden;
+  background: var(--red);
+  color: var(--cream);
+  box-shadow: 0 20px 50px rgba(28, 28, 28, 0.25);
+  transform: rotate(-1.4deg);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll 34s linear infinite;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding: 14px 24px;
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.group svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+@keyframes scroll {
+  to { transform: translateX(-50%); }
+}

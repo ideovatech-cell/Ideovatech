@@ -1,0 +1,49 @@
+.section {
+  padding: 0 0 130px;
+}
+
+.banner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px 64px;
+  padding: clamp(40px, 6vw, 88px);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.banner::before {
+  content: "";
+  position: absolute;
+  top: -200px;
+  right: -120px;
+  width: 620px;
+  height: 620px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(179, 38, 30, 0.7) 0, transparent 68%);
+}
+
+.banner > * {
+  position: relative;
+}
+
+.copy {
+  max-width: 760px;
+}
+
+.copy :global(.label) {
+  margin-bottom: 20px;
+}
+
+.copy h2 {
+  font-size: clamp(48px, 7vw, 104px);
+}
+
+.copy p {
+  max-width: 560px;
+  margin: 24px 0 0;
+  color: var(--mute);
+  font-size: 18px;
+}
