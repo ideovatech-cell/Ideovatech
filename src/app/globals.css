@@ -1,8 +1,41 @@
+@import "tailwindcss/theme";
+@import "tailwindcss/utilities";
+
+@theme {
+  --animate-rise: rise 1.1s var(--ease-out) both;
+  --animate-fade: fade 0.9s both;
+  --animate-wipe: wipe 1s var(--ease-out) both;
+  --animate-drift: drift 14s ease-in-out infinite alternate;
+  --animate-hero-scroll: scroll 60s linear infinite;
+  --animate-marquee-scroll: scroll 34s linear infinite;
+
+  @keyframes rise {
+    from { transform: translateY(108%); }
+  }
+
+  @keyframes fade {
+    from { opacity: 0; transform: translateY(18px); }
+  }
+
+  @keyframes wipe {
+    from { background-size: 0% 100%; }
+  }
+
+  @keyframes drift {
+    to { transform: translate(-100px, 80px) scale(1.18); }
+  }
+
+  @keyframes scroll {
+    to { transform: translateX(-50%); }
+  }
+}
+
 /* ==========================================================================
    Global styles: design tokens, base elements and reusable utility classes.
-   Section-specific styles live next to each component as *.module.css.
+   Component-specific styling uses Tailwind utilities in component markup.
    ========================================================================== */
 
+@layer base {
 /* 1. Design tokens -------------------------------------------------------- */
 :root {
   /* Brand colours (never change between themes) */
@@ -222,4 +255,5 @@ a {
   *::after {
     animation: none !important;
   }
+}
 }

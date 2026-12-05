@@ -8,6 +8,7 @@ interface ButtonLinkProps {
   variant?: "red" | "ink";
   size?: "md" | "sm";
   arrow?: boolean;
+  className?: string;
 }
 
 export default function ButtonLink({
@@ -16,8 +17,9 @@ export default function ButtonLink({
   variant = "red",
   size = "md",
   arrow = false,
+  className,
 }: ButtonLinkProps) {
-  const classes = ["btn", variant === "ink" && "ink", size === "sm" && "sm"]
+  const classes = ["btn", variant === "ink" && "ink", size === "sm" && "sm", className]
     .filter(Boolean)
     .join(" ");
 

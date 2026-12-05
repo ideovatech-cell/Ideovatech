@@ -5,13 +5,15 @@ import type { FormEvent } from "react";
 import { ArrowIcon } from "@/components/ui/Icons";
 import { budgetOptions, serviceOptions } from "@/data/contact";
 
-import styles from "./ContactForm.module.css";
+const labelClassName = "mb-[6px] block text-xs font-bold tracking-[0.14em] text-[var(--mute)] uppercase";
+const fieldClassName =
+  "w-full rounded-none border-0 border-b border-[var(--line)] bg-transparent py-[10px] font-[inherit] text-base text-[var(--ink)] outline-none transition-colors duration-300 focus:border-[var(--red)]";
 
 function SelectField({ id, name, label, options }: { id: string; name: string; label: string; options: string[] }) {
   return (
     <div>
-      <label htmlFor={id}>{label}</label>
-      <select id={id} name={name}>
+      <label className={labelClassName} htmlFor={id}>{label}</label>
+      <select className={fieldClassName} id={id} name={name}>
         <option value="">Select…</option>
         {options.map((option) => (
           <option key={option}>{option}</option>
@@ -28,26 +30,26 @@ export default function ContactForm() {
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit}>
+    <form className="grid grid-cols-2 gap-x-6 gap-y-[26px] rounded-[20px] border border-[var(--line)] bg-[var(--paper)] p-[clamp(24px,3.4vw,44px)] max-[860px]:grid-cols-1" onSubmit={handleSubmit}>
       <div>
-        <label htmlFor="name">Name</label>
-        <input id="name" name="name" type="text" placeholder="Your name" autoComplete="name" />
+        <label className={labelClassName} htmlFor="name">Name</label>
+        <input className={fieldClassName} id="name" name="name" type="text" placeholder="Your name" autoComplete="name" />
       </div>
       <div>
-        <label htmlFor="email">Work email</label>
-        <input id="email" name="email" type="email" placeholder="you@company.com" autoComplete="email" />
+        <label className={labelClassName} htmlFor="email">Work email</label>
+        <input className={fieldClassName} id="email" name="email" type="email" placeholder="you@company.com" autoComplete="email" />
       </div>
       <SelectField id="service" name="service" label="Service type" options={serviceOptions} />
       <SelectField id="budget" name="budget" label="Estimated budget" options={budgetOptions} />
-      <div className={styles.full}>
-        <label htmlFor="website">Website</label>
-        <input id="website" name="website" type="text" placeholder="https://" autoComplete="url" />
+      <div className="col-span-full">
+        <label className={labelClassName} htmlFor="website">Website</label>
+        <input className={fieldClassName} id="website" name="website" type="text" placeholder="https://" autoComplete="url" />
       </div>
-      <div className={styles.full}>
-        <label htmlFor="message">Message</label>
-        <textarea id="message" name="message" placeholder="Tell us about your project" />
+      <div className="col-span-full">
+        <label className={labelClassName} htmlFor="message">Message</label>
+        <textarea className={`${fieldClassName} min-h-[110px] resize-y`} id="message" name="message" placeholder="Tell us about your project" />
       </div>
-      <div className={styles.full}>
+      <div className="col-span-full">
         <button className="btn" type="submit">
           Send my enquiry <ArrowIcon />
         </button>

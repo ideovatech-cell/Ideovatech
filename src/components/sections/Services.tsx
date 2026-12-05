@@ -2,8 +2,6 @@ import { ArrowIcon } from "@/components/ui/Icons";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { services } from "@/data/services";
 
-import styles from "./Services.module.css";
-
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function Services() {
@@ -16,26 +14,27 @@ export default function Services() {
           titleWidth={900}
           lede="Start with the service you need now and add others as your project grows."
         />
-        <div className={styles.list}>
+        <div className="border-b border-[var(--line)]">
           {services.map((service, i) => (
-            <a key={service.title} className={styles.row} href="#contact">
-              <span className={styles.number}>
+            <a key={service.title} className="group relative isolate grid grid-cols-[72px_minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,0.8fr)_56px] items-center gap-x-9 gap-y-5 border-t border-[var(--line)] py-[38px] transition-[padding] duration-[450ms] [transition-timing-function:var(--ease-in-out)] hover:pl-5 hover:text-[var(--cream)] max-[980px]:grid-cols-[44px_minmax(0,1fr)_56px]" href="#contact">
+              <span aria-hidden="true" className="absolute inset-y-0 -inset-x-7 -z-10 origin-bottom scale-y-0 bg-[var(--red)] transition-transform duration-[450ms] [transition-timing-function:var(--ease-in-out)] group-hover:scale-y-100" />
+              <span className="font-[var(--font-display)] text-[22px] font-extrabold text-[var(--red)] transition-colors duration-300 group-hover:text-[var(--cream)]">
                 {pad(i + 1)} / {pad(services.length)}
               </span>
               <div>
-                <h3 className={`disp ${styles.title}`}>{service.title}</h3>
-                <div className={styles.chips}>
+                <h3 className="disp text-[clamp(36px,4.6vw,66px)]">{service.title}</h3>
+                <div className="mt-4 flex flex-wrap gap-2 max-[980px]:col-[2/-1]">
                   {service.tags.map((tag) => (
-                    <span key={tag} className={styles.chip}>
+                    <span key={tag} className="rounded-full border border-[var(--line)] px-[11px] py-[5px] text-[11px] font-bold tracking-[0.08em] text-[var(--mute)] uppercase transition-colors duration-300 group-hover:border-[rgba(237,230,216,0.5)] group-hover:text-[var(--cream)]">
                       {tag}
                     </span>
                   ))}
                 </div>
               </div>
-              <p>{service.description}</p>
-              <span className={`label ${styles.action}`}>{service.action}</span>
-              <span className={styles.arrow}>
-                <ArrowIcon className={`icon ${styles.arrowIcon}`} />
+              <p className="m-0 text-[var(--mute)] transition-colors duration-300 group-hover:text-[var(--cream)] max-[980px]:col-[2/-1]">{service.description}</p>
+              <span className="label text-inherit">{service.action}</span>
+              <span className="flex size-14 items-center justify-center rounded-full border border-[var(--line)] transition-[transform,background,color,border-color] duration-[450ms] group-hover:rotate-[-45deg] group-hover:border-transparent group-hover:bg-[var(--cream)] group-hover:text-[var(--red)] max-[980px]:col-[3] max-[980px]:row-[1]">
+                <ArrowIcon className="icon h-[22px] w-[22px]" />
               </span>
             </a>
           ))}

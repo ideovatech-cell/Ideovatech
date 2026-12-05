@@ -1,8 +1,6 @@
 import SectionHeader from "@/components/ui/SectionHeader";
 import { stats } from "@/data/home";
 
-import styles from "./Impact.module.css";
-
 export default function Impact() {
   return (
     <section className="sec pt-sm">
@@ -13,14 +11,14 @@ export default function Impact() {
           titleWidth={900}
           lede="Fundraising totals cover client investor decks with confirmed raises."
         />
-        <div className={styles.stats}>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,230px),1fr))] border-t border-[var(--line)]">
           {stats.map((stat) => (
-            <div key={stat.label} className={styles.stat}>
-              <span className={styles.value}>
+            <div key={stat.label} className="border-b border-[var(--line)] py-10 pr-7">
+              <span className="block font-[var(--font-display)] text-[clamp(72px,9vw,136px)] font-black leading-[0.9]">
                 {stat.value}
-                {stat.suffix && <em>{stat.suffix}</em>}
+                {stat.suffix && <em className="not-italic text-[var(--red)]">{stat.suffix}</em>}
               </span>
-              <div className={`label ${styles.caption}`}>{stat.label}</div>
+              <div className="label mt-[14px]">{stat.label}</div>
             </div>
           ))}
         </div>

@@ -2,8 +2,6 @@ import ButtonLink from "@/components/ui/ButtonLink";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { comparisonColumns, comparisonRows } from "@/data/services";
 
-import styles from "./WhyUs.module.css";
-
 const cx = (...names: (string | false)[]) => names.filter(Boolean).join(" ");
 
 export default function WhyUs() {
@@ -17,27 +15,27 @@ export default function WhyUs() {
           lede="Story, design, build and video in one workflow, so you move faster without managing scattered vendors."
         />
 
-        <div className={styles.scroll}>
-          <div className={styles.table} role="table">
-            <div className={styles.contents} role="row">
-              <div role="columnheader" className={styles.heading} />
+        <div className="overflow-x-auto pb-2">
+          <div className="grid min-w-[880px] grid-cols-[1.3fr_repeat(5,1fr)] overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--paper)]" role="table">
+            <div className="contents" role="row">
+              <div role="columnheader" className="flex items-end border-b border-[var(--line)] px-[18px] py-5 font-[var(--font-display)] text-2xl leading-none font-extrabold uppercase" />
               {comparisonColumns.map((column, i) => (
-                <div key={column} role="columnheader" className={cx(styles.heading, i === 0 ? styles.us : styles.center)}>
+                <div key={column} role="columnheader" className={cx("flex items-end border-b border-[var(--line)] px-[18px] py-5 font-[var(--font-display)] text-2xl leading-none font-extrabold uppercase", i === 0 ? "justify-center bg-[rgba(179,38,30,0.09)] text-[var(--red)]" : "justify-center")}>
                   {column}
                 </div>
               ))}
             </div>
 
             {comparisonRows.map((row, r) => {
-              const last = r === comparisonRows.length - 1 && styles.last;
+              const last = r === comparisonRows.length - 1;
               return (
-                <div key={row.feature} className={styles.contents} role="row">
-                  <div role="rowheader" className={cx(styles.cell, last)}>
+                <div key={row.feature} className="contents" role="row">
+                  <div role="rowheader" className={cx("flex items-center border-b border-[var(--line)] px-[18px] py-5 text-sm", last && "border-b-0")}>
                     {row.feature}
                   </div>
                   {row.values.map((included, i) => (
-                    <div key={i} role="cell" className={cx(styles.cell, i === 0 ? styles.us : styles.center, last)}>
-                      <span className={included ? styles.yes : styles.no} aria-label={included ? "Yes" : "No"} role="img">
+                    <div key={i} role="cell" className={cx("flex items-center border-b border-[var(--line)] px-[18px] py-5 text-sm", i === 0 ? "justify-center bg-[rgba(179,38,30,0.09)]" : "justify-center", last && "border-b-0")}>
+                      <span className={included ? "inline-flex size-[26px] items-center justify-center rounded-full bg-[var(--red)] text-sm font-bold text-[var(--cream)]" : "font-bold text-[var(--mute)]"} aria-label={included ? "Yes" : "No"} role="img">
                         {included ? "✓" : "–"}
                       </span>
                     </div>
@@ -48,7 +46,7 @@ export default function WhyUs() {
           </div>
         </div>
 
-        <div className={`actions ${styles.actions}`}>
+        <div className="actions mt-12">
           <ButtonLink href="#contact" arrow>
             Start a project
           </ButtonLink>

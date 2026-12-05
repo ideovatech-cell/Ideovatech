@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
 
-import styles from "./SectionHeader.module.css";
-
 interface SectionHeaderProps {
   label?: string;
   title: ReactNode;
@@ -13,9 +11,9 @@ interface SectionHeaderProps {
 
 export default function SectionHeader({ label, title, lede, titleWidth, className }: SectionHeaderProps) {
   return (
-    <div className={className ? `${styles.head} ${className}` : styles.head}>
+    <div className={`flex flex-wrap items-end justify-between gap-x-12 gap-y-6 ${className ?? "mb-14"}`}>
       <div>
-        {label && <div className={`label red ${styles.label}`}>{label}</div>}
+        {label && <div className="label red mb-[18px]">{label}</div>}
         <h2 className="disp h2" style={{ maxWidth: titleWidth }}>
           {title}
         </h2>

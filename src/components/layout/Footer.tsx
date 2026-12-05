@@ -1,27 +1,25 @@
 import Brand from "@/components/ui/Brand";
 import { footerColumns, legalLinks, site, socialLinks } from "@/data/site";
 
-import styles from "./Footer.module.css";
-
 export default function Footer() {
   return (
-    <footer className={`dark ${styles.footer}`}>
+    <footer className="dark mt-20">
       <div className="wrap">
-        <div className={styles.columns}>
+        <div className="grid grid-cols-2 gap-10 py-[72px] pb-14 min-[981px]:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
           <div>
             <Brand />
-            <p className={styles.tagline}>
+            <p className="mt-5 max-w-[320px] text-[15px] text-[var(--mute)]">
               Pitch decks, websites, UI/UX, AI video and branding for ambitious brands.
             </p>
           </div>
 
           {footerColumns.map((column) => (
             <div key={column.title}>
-              <h4>{column.title}</h4>
-              <ul>
+              <h4 className="mb-4 text-xs tracking-[0.18em] text-[var(--mute)] uppercase">{column.title}</h4>
+              <ul className="m-0 flex list-none flex-col gap-[10px] p-0 text-[15px]">
                 {column.links.map((link) => (
                   <li key={link.label}>
-                    <a href={link.href}>{link.label}</a>
+                    <a className="hover:text-[var(--red)]" href={link.href}>{link.label}</a>
                   </li>
                 ))}
               </ul>
@@ -29,24 +27,24 @@ export default function Footer() {
           ))}
 
           <div>
-            <h4>Contact</h4>
-            <ul>
+            <h4 className="mb-4 text-xs tracking-[0.18em] text-[var(--mute)] uppercase">Contact</h4>
+            <ul className="m-0 flex list-none flex-col gap-[10px] p-0 text-[15px]">
               <li>{site.email}</li>
               <li>{site.phone}</li>
               {socialLinks.slice(0, 2).map((link) => (
                 <li key={link.label}>
-                  <a href={link.href}>{link.label}</a>
+                  <a className="hover:text-[var(--red)]" href={link.href}>{link.label}</a>
                 </li>
               ))}
             </ul>
           </div>
         </div>
 
-        <div className={styles.bottom}>
+        <div className="flex flex-wrap justify-between gap-x-8 gap-y-4 border-t border-[var(--line)] py-7 pb-10 text-[13px] text-[var(--mute)]">
           <span>© 2026 {site.name}. All rights reserved.</span>
-          <span className={styles.legal}>
+          <span className="flex gap-6">
             {legalLinks.map((link) => (
-              <a key={link.label} href={link.href}>
+              <a key={link.label} className="hover:text-[var(--red)]" href={link.href}>
                 {link.label}
               </a>
             ))}

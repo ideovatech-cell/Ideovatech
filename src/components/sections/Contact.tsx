@@ -3,40 +3,39 @@ import { contactPromises } from "@/data/contact";
 import { site, socialLinks } from "@/data/site";
 
 import ContactForm from "./ContactForm";
-import styles from "./Contact.module.css";
 
 export default function Contact() {
   return (
-    <section id="contact" className={styles.section}>
-      <div className={styles.glow} />
+    <section id="contact" className="relative overflow-hidden border-t border-[var(--line)] pt-[120px] pb-10">
+      <div className="pointer-events-none absolute bottom-[-40%] left-[-10%] size-[900px] rounded-full bg-[radial-gradient(circle,rgba(179,38,30,0.22)_0%,transparent_65%)]" />
       <div className="wrap">
-        <div className={`label red ${styles.eyebrow}`}>Get in touch</div>
-        <a className={styles.headline} href="#contact">
+        <div className="label red mb-7">Get in touch</div>
+        <a className="group inline-flex items-center gap-[0.12em] font-[var(--font-display)] text-[clamp(84px,19vw,300px)] leading-[0.9] font-black uppercase transition-colors duration-[350ms] [-webkit-text-stroke:2px_transparent] hover:text-transparent hover:[-webkit-text-stroke-color:var(--ink)]" href="#contact">
           Let&apos;s talk
-          <ArrowIcon className={styles.headlineIcon} />
+          <ArrowIcon className="h-[0.7em] w-[0.7em] fill-none stroke-current [stroke-width:2] [stroke-linecap:round] [stroke-linejoin:round] transition-transform duration-500 [transition-timing-function:var(--ease-out)] group-hover:rotate-[-45deg] group-hover:text-[var(--red)]" />
         </a>
 
-        <div className={styles.grid}>
+        <div className="mt-[88px] grid grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] items-start gap-x-20 gap-y-14 max-[980px]:grid-cols-1">
           <div>
-            <h3 className={`disp ${styles.title}`}>Build the deck, brand and website behind your next move.</h3>
-            <p className={styles.text}>Tell us about your project. We turn it into clear stories and sharp digital work.</p>
-            <ul className={styles.ticks}>
+            <h3 className="disp text-[clamp(36px,4vw,60px)]">Build the deck, brand and website behind your next move.</h3>
+            <p className="m-0 mt-6 max-w-[520px] text-lg text-[var(--mute)]">Tell us about your project. We turn it into clear stories and sharp digital work.</p>
+            <ul className="mt-8 flex list-none flex-col gap-3 p-0 text-[var(--mute)]">
               {contactPromises.map((promise) => (
-                <li key={promise}>{promise}</li>
+                <li key={promise} className="before:mr-3 before:font-bold before:text-[var(--red)] before:content-['✓']">{promise}</li>
               ))}
             </ul>
-            <div className={styles.details}>
+            <div className="mt-12 flex flex-wrap gap-x-14 gap-y-6 text-lg">
               <div>
-                <div className="label">Email</div>
+                <div className="label mb-[6px]">Email</div>
                 {site.email}
               </div>
               <div>
-                <div className="label">Phone</div>
+                <div className="label mb-[6px]">Phone</div>
                 {site.phone}
               </div>
             </div>
-            <div className={styles.social}>
-              <div className="label">Elsewhere</div>
+            <div className="mt-7 flex flex-wrap gap-x-[10px] gap-y-2">
+              <div className="label basis-full">Elsewhere</div>
               {socialLinks.map((link) => (
                 <a key={link.label} className="ghost" href={link.href}>
                   {link.label}

@@ -1,21 +1,19 @@
 import SectionHeader from "@/components/ui/SectionHeader";
 import { clients } from "@/data/home";
 
-import styles from "./Clients.module.css";
-
 export default function Clients() {
   return (
     <section className="sec pb-md">
       <div className="wrap">
         <SectionHeader
-          className={styles.header}
+          className="mb-0"
           title="Story, design and technology in one studio."
           titleWidth={980}
           lede="Selected clients we have designed for."
         />
-        <div className={styles.logos}>
+        <div className="mt-14 grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-4">
           {clients.map((client) => (
-            <div key={client} className={styles.logo}>
+            <div key={client} className="flex h-[84px] items-center justify-center rounded-[10px] border border-dashed border-[var(--line)] text-xs font-bold tracking-[0.16em] text-[var(--mute)] uppercase">
               {client}
             </div>
           ))}
