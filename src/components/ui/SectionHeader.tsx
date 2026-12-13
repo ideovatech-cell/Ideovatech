@@ -13,7 +13,7 @@ export default function SectionHeader({ label, title, lede, titleWidth, classNam
   return (
     <div className={`flex flex-wrap items-end justify-between gap-x-12 gap-y-6 ${className ?? "mb-14"}`}>
       <div>
-        {label && <div className="text-[var(--cream)] mb-[18px]">{label}</div>}
+        {label && <div className="text-[var(--gold)] mb-[18px]">{label}</div>}
         <h2 className="disp text-[var(--cream)] h2" style={{ maxWidth: titleWidth }}>
           {title}
         </h2>

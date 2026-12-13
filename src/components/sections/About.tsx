@@ -1,42 +1,22 @@
 import ButtonLink from "@/components/ui/ButtonLink";
 import SectionHeader from "@/components/ui/SectionHeader";
+import Image from "next/image";
 
 const pillars = [
   {
     label: "Strategy",
     title: "Understand the business",
-    art: (
-      <>
-        <div className="absolute top-6 right-6 left-6 flex flex-col gap-3">
-          <div className="h-3 w-[70%] rounded-[2px] bg-[var(--cream)]" />
-          <div className="h-3 w-[45%] rounded-[2px] bg-[var(--cream)] opacity-40" />
-          <div className="h-3 w-[58%] rounded-[2px] bg-[var(--cream)] opacity-40" />
-        </div>
-        <div className="absolute right-[-20px] bottom-[-30px] size-[120px] rounded-full bg-[var(--red)]" />
-      </>
-    ),
+    img: "/logos/l1.png",
   },
   {
     label: "Design",
     title: "Shape the experience",
-    art: (
-      <div className="absolute inset-6 grid grid-cols-[2fr_1fr] gap-[10px]">
-        <div className="rounded bg-[var(--cream)]" />
-        <div className="rounded bg-[var(--red)]" />
-      </div>
-    ),
+    img: "/logos/l2.png",
   },
   {
     label: "Execution",
     title: "Build and deliver it",
-    art: (
-      <div className="absolute inset-6 flex items-end gap-[10px]">
-        <div className="h-[30%] flex-1 bg-[var(--cream)] opacity-40" />
-        <div className="h-[55%] flex-1 bg-[var(--cream)] opacity-40" />
-        <div className="h-[75%] flex-1 bg-[var(--cream)] opacity-70" />
-        <div className="h-full flex-1 bg-[var(--red)]" />
-      </div>
-    ),
+    img: "/logos/l3.png",
   },
 ];
 
@@ -53,7 +33,7 @@ export default function About() {
             entertainment. We bring the same storytelling to websites, interfaces, brands and video.
           </p>
           <div>
-            <ButtonLink href="#services" variant="ink" arrow>
+            <ButtonLink href="#services" variant="gold" arrow>
               Explore our services
             </ButtonLink>
           </div>
@@ -63,13 +43,13 @@ export default function About() {
           {pillars.map((pillar) => (
             <div
               key={pillar.label}
-              className="rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--paper)] p-7 transition-transform duration-[450ms] [transition-timing-function:var(--ease-out)] hover:-translate-y-2"
+              className="rounded-[var(--radius-md)] border border-[var(--cream)] bg-white p-7 transition-transform duration-[450ms] [transition-timing-function:var(--ease-out)] hover:-translate-y-2"
             >
-              <div className="relative mb-6 h-[150px] overflow-hidden rounded-[10px] bg-[var(--charcoal-soft)]" aria-hidden="true">
-                {pillar.art}
+              <div className="relative bg- mb-6 h-[150px] bg-[var(--paper)] overflow-hidden rounded-[10px] " aria-hidden="true">
+                {pillar.img && <Image src={pillar.img} alt={pillar.title} width={150} height={150} className="h-full w-full object-fill" />}
               </div>
-              <div className="label red">{pillar.label}</div>
-              <h3 className="disp mt-[10px] text-[38px]">{pillar.title}</h3>
+              <div className="label text-[var(--gold)]">{pillar.label}</div>
+              <h3 className="disp text-[var(--paper)] mt-[10px] text-[38px]">{pillar.title}</h3>
             </div>
           ))}
         </div>
