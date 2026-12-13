@@ -16,6 +16,36 @@ import SplashScreen from "@/components/sections/SplashScreen";
 export const metadata: Metadata = {
   title: site.title,
   description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.name }],
+  creator: site.name,
+  publisher: site.name,
+  keywords: [
+    "IdeovaTech",
+    "pitch deck design",
+    "website development",
+    "UI/UX design",
+    "AI video",
+    "branding",
+  ],
+  icons: {
+    icon: "/favicon.png",
+  },
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    title: site.title,
+    description: site.description,
+  },
+  twitter: {
+    card: "summary",
+    title: site.title,
+    description: site.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
