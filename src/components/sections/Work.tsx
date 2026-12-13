@@ -14,7 +14,7 @@ export default function Work() {
         />
         <WorkGallery />
         <div className="mt-[72px] text-center">
-          <ButtonLink href="#contact" variant="ink" arrow>
+          <ButtonLink href="#contact" variant="gold" arrow>
             Ask for more samples
           </ButtonLink>
         </div>

@@ -5,7 +5,7 @@ import { marqueeItems } from "@/data/home";
 
 export default function Marquee() {
   return (
-    <div className="relative z-[3] mx-[-3%] rotate-[-1.4deg] overflow-hidden bg-[var(--red)] text-[var(--cream)] shadow-[0_20px_50px_rgba(28,28,28,0.25)]" aria-hidden="true">
+    <div className="relative z-[3] mx-[-3%]  overflow-hidden bg-[var(--blue)] text-[var(--cream)] shadow-[0_20px_50px_rgba(28,28,28,0.25)]" aria-hidden="true">
       <div className="flex w-max animate-marquee-scroll">
         {/* Rendered twice so the loop is seamless */}
         {[0, 1].map((copy) => (
