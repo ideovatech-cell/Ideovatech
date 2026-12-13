@@ -264,6 +264,22 @@ a {
   }
 }
 
+@media (max-width: 767px) {
+  body {
+    text-align: center;
+  }
+
+  .brand-wordmark,
+  .brand-mark {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  body :is(input, textarea, select) {
+    text-align: center;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

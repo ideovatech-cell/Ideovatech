@@ -21,13 +21,23 @@ export default function Hero() {
     "/logos/l12.png",
   ];
   return (
-    <section id="top" className="relative">
+    <section id="top" className="relative pt-[110px] md:pt-[126px]">
+      <Navbar />
       <svg className="pointer-events-none absolute inset-0 z-[4] size-full opacity-[0.07] mix-blend-multiply" aria-hidden="true">
         <filter id="grain">
           <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch" />
         </filter>
         <rect width="100%" height="100%" filter="url(#grain)" />
       </svg>
+       <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-[-5%] right-[-18%] z-0 hidden! size-[min(980px,130vw)] max-md:top-[2%] max-md:right-[-35%] max-md:block md:block!"
+      >
+        {/* wide soft halo */}
+        <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.34)_0%,rgba(212,175,55,0.14)_38%,transparent_68%)] blur-2xl" />
+        {/* brighter core that slowly breathes */}
+        <div className="absolute inset-[24%] rounded-full bg-[radial-gradient(circle,rgba(255,214,102,0.5)_0%,rgba(212,175,55,0.2)_45%,transparent_72%)] blur-3xl [animation:pulse_7s_ease-in-out_infinite] motion-reduce:animate-none" />
+      </div>
         <HeroObject />
 
       <div className="wrap">
@@ -54,7 +64,7 @@ export default function Hero() {
               IdeovaTech is a creative and technology studio for startups and growing brands. We write and design
               investor pitch decks, build websites and product interfaces, shape brands and produce AI-powered video.
             </p>
-            <div className="actions">
+            <div className="actions md:justify-start justify-center">
               <ButtonLink href="#contact" arrow>
                 Book a free 15-minute call
               </ButtonLink>
@@ -62,7 +72,7 @@ export default function Hero() {
                 See our work
               </a>
             </div>
-            <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-[13px] font-medium text-[var(--cream)]">
+            <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-[13px] font-medium text-[var(--cream)] md:justify-start justify-center">
               <span>
                 <b className="text-[var(--gold)]">★</b> Founder rated 4.9 on Upwork (160+ reviews)
               </span>

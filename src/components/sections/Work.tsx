@@ -13,7 +13,7 @@ export default function Work() {
           lede="Investor, sales and corporate work, from pre-seed fundraising decks to multi-page process guides."
         />
         <WorkGallery />
-        <div className="mt-[72px] text-center">
+        <div className="mt-[72px] text-center md:justify-start justify-center">
           <ButtonLink href="#contact" variant="gold" arrow>
             Ask for more samples
           </ButtonLink>

@@ -109,7 +109,7 @@ export default function WorkGallery() {
           );
 
           const cls =
-            "group block w-full cursor-pointer border-0 bg-transparent p-0 text-left text-[var(--ink)] no-underline transition-transform duration-500 [transition-timing-function:var(--ease-out)] hover:-translate-y-2 focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[var(--ink)]";
+            "group block w-full cursor-pointer border-0 bg-transparent p-0 text-center text-[var(--ink)] no-underline transition-transform duration-500 [transition-timing-function:var(--ease-out)] hover:-translate-y-2 focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[var(--ink)] md:text-left";
 
           if (hasStudy) {
             return (

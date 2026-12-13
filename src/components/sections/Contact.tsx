@@ -25,7 +25,7 @@ export default function Contact() {
                 <li key={promise} className="before:mr-3 before:font-bold before:text-[var(--gold)] before:content-['✓']">{promise}</li>
               ))}
             </ul>
-            <div className="mt-12 flex flex-wrap gap-x-14 gap-y-6 text-lg">
+            <div className="mt-12 flex flex-wrap gap-x-14 gap-y-6 text-lg md:justify-start justify-center">
               <div>
                 <div className="label mb-[6px]">Email</div>
                 {site.email}
@@ -35,7 +35,7 @@ export default function Contact() {
                 {site.phone}
               </div>
             </div>
-            <div className="mt-7 flex flex-wrap gap-x-[10px] gap-y-2">
+            <div className="mt-7 flex flex-wrap gap-x-[10px] gap-y-2 md:justify-start justify-center">
               <div className="label basis-full">Elsewhere</div>
               {socialLinks.map((link) => (
                 <a key={link.label} className="ghost" href={link.href}>

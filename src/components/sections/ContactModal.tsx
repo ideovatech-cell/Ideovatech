@@ -28,7 +28,7 @@ export default function ContactModal() {
 
   useEffect(() => {
     function openContactModal(event: MouseEvent) {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
         return;
       }
 
@@ -47,8 +47,8 @@ export default function ContactModal() {
       setIsOpen(true);
     }
 
-    document.addEventListener("click", openContactModal);
-    return () => document.removeEventListener("click", openContactModal);
+    document.addEventListener("click", openContactModal, true);
+    return () => document.removeEventListener("click", openContactModal, true);
   }, []);
 
   useEffect(() => {

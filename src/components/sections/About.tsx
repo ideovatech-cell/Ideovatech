@@ -2,21 +2,20 @@ import ButtonLink from "@/components/ui/ButtonLink";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Image from "next/image";
 
-const pillars = [
+// TODO: replace names, photos (and optional LinkedIn links) with the real ones.
+// Put the photos in /public/team/ (portrait, around 800×1000 works best).
+const team = [
   {
-    label: "Strategy",
-    title: "Understand the business",
-    img: "/logos/l1.png",
+    role: "Co-founder & CEO",
+    name: "Dabeer Faooqui",
+    img: "/owners/o1.png",
+    href: "", // e.g. "https://www.linkedin.com/in/…"
   },
   {
-    label: "Design",
-    title: "Shape the experience",
-    img: "/logos/l2.png",
-  },
-  {
-    label: "Execution",
-    title: "Build and deliver it",
-    img: "/logos/l3.png",
+    role: "Co-founder & CTO",
+    name: "Abdul Rafay Farooqui",
+    img: "/owners/o1.png",
+    href: "",
   },
 ];
 
@@ -39,19 +38,58 @@ export default function About() {
           </div>
         </div>
 
-        <div className="mt-[72px] grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6">
-          {pillars.map((pillar) => (
-            <div
-              key={pillar.label}
-              className="rounded-[var(--radius-md)] border border-[var(--cream)] bg-white p-7 transition-transform duration-[450ms] [transition-timing-function:var(--ease-out)] hover:-translate-y-2"
-            >
-              <div className="relative bg- mb-6 h-[150px] bg-[var(--paper)] overflow-hidden rounded-[10px] " aria-hidden="true">
-                {pillar.img && <Image src={pillar.img} alt={pillar.title} width={150} height={150} className="h-full w-full object-fill" />}
+        <div className="label mt-[72px] mb-6 text-[var(--gold)]">The founders</div>
+
+        <div className="mx-auto grid grid-cols-1 gap-6 min-[640px]:grid-cols-2 lg:max-w-[880px]">
+          {team.map((member) => {
+            const card = (
+              <>
+                <div className="relative h-72 overflow-hidden rounded-[14px] bg-[var(--paper)]">
+                  <Image
+                    src={member.img}
+                    alt={`${member.name}, ${member.role}`}
+                    fill
+                    sizes="(min-width: 640px) 420px, 100vw"
+                    className="object-cover object-top grayscale transition-[filter,transform] duration-[700ms] [transition-timing-function:var(--ease-out)] group-hover:scale-[1.04] group-hover:grayscale-0"
+                  />
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/35 to-transparent"
+                  />
+                </div>
+
+                <div className="mt-6 flex items-end justify-between gap-4">
+                  <div>
+                    <div className="label text-[var(--gold)]">{member.role}</div>
+                    <h3 className="disp m-0 mt-[10px] text-[clamp(30px,3.4vw,40px)] leading-[1.05] text-[var(--paper)]">
+                      {member.name}
+                    </h3>
+                  </div>
+                  {member.href && (
+                    <span
+                      aria-hidden
+                      className="grid size-10 shrink-0 place-items-center rounded-full border border-[var(--paper)]/20 text-[var(--paper)] transition-colors duration-300 group-hover:border-[var(--paper)] group-hover:bg-[var(--paper)] group-hover:text-white"
+                    >
+                      ↗
+                    </span>
+                  )}
+                </div>
+              </>
+            );
+
+            const cls =
+              "group block rounded-[var(--radius-md)] border border-[var(--cream)] bg-white p-5 text-inherit no-underline transition-transform duration-[450ms] [transition-timing-function:var(--ease-out)] hover:-translate-y-2 sm:p-7";
+
+            return member.href ? (
+              <a key={member.role} href={member.href} target="_blank" rel="noopener noreferrer" className={cls}>
+                {card}
+              </a>
+            ) : (
+              <div key={member.role} className={cls}>
+                {card}
               </div>
-              <div className="label text-[var(--gold)]">{pillar.label}</div>
-              <h3 className="disp text-[var(--paper)] mt-[10px] text-[38px]">{pillar.title}</h3>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

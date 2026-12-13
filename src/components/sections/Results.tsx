@@ -19,7 +19,7 @@ export default function Results() {
             }`}>
               <div className="text-[15px] tracking-[0.2em] font-medium ">{result.amount}</div>
               <blockquote className="m-0 text-[17px] font-medium leading-[1.55]">{result.quote}</blockquote>
-              <div className="flex items-center gap-3.5 text-sm">
+              <div className="flex items-center md:justify-start justify-center gap-3.5 text-sm">
                 <span className="flex size-11 items-center justify-center rounded-full bg-[var(--paper)] font-bold text-[var(--cream)]" aria-hidden="true">
                   {result.client[0]}
                 </span>

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 import ButtonLink from "@/components/ui/ButtonLink";
 import type { Project } from "@/types";
@@ -15,9 +16,16 @@ export default function CaseStudyModal({
   onNavigate?: (direction: 1 | -1) => void;
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const [portalRoot, setPortalRoot] = useState<HTMLElement | null>(null);
   const study = project.study;
 
   useEffect(() => {
+    setPortalRoot(document.body);
+  }, []);
+
+  useEffect(() => {
+    if (!portalRoot) return;
+
     const prevOverflow = document.body.style.overflow;
     const prevFocus = document.activeElement as HTMLElement | null;
     document.body.style.overflow = "hidden";
@@ -33,18 +41,18 @@ export default function CaseStudyModal({
       window.removeEventListener("keydown", onKey);
       prevFocus?.focus();
     };
-  }, [onClose, onNavigate]);
+  }, [onClose, onNavigate, portalRoot]);
 
-  return (
+  const modal = (
     <div
-      className="case-study-modal fixed inset-0 z-[100] flex items-center justify-center bg-[var(--charcoal)]/[0.55] p-3 backdrop-blur-sm md:p-6 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      className="case-study-modal fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto overscroll-contain bg-[var(--charcoal)]/[0.55] p-3 backdrop-blur-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:items-center md:p-6"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-label={`${project.name} case study`}
-        className="relative grid h-full max-h-[920px] w-full max-w-[1240px] grid-cols-1 overflow-hidden rounded-[28px] bg-[var(--bg)] shadow-2xl md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="relative grid h-auto min-h-[calc(100dvh-24px)] w-full max-w-[1240px] grid-cols-1 overflow-visible rounded-[28px] bg-[var(--bg)] shadow-2xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:h-[min(92dvh,920px)] md:min-h-0 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:overflow-hidden"
       >
         <button
           ref={closeRef}
@@ -59,12 +67,12 @@ export default function CaseStudyModal({
         </button>
 
         {/* Left: details (its own scroll on desktop) */}
-        <div className="order-2 overflow-y-auto p-6 md:order-1 md:p-12">
+        <div className="order-2 overflow-visible p-6 text-center md:order-1 md:overflow-y-auto md:p-12">
           <h3 className="disp text-[#ede6d8] text-5xl">{project.name}</h3>
 
           {study && (
             <>
-              <dl className="mt-8 grid grid-cols-3 gap-4 text-[#ede6d8] text-sm">
+              <dl className="mt-8 grid grid-cols-1 gap-4 text-[#ede6d8] text-sm min-[480px]:grid-cols-3">
                 {[
                   ["Category", project.meta],
                   ["Industry", study.industry],
@@ -77,7 +85,7 @@ export default function CaseStudyModal({
                 ))}
               </dl>
 
-              <div className="mt-8">
+              <div className="mt-8 flex justify-center">
                 <ButtonLink href={study.caseStudyHref ?? "#contact"} className="btn--gold" variant="gold" arrow onClick={onClose}>
                   {study.caseStudyHref ? "View full case study" : "Ask for the full deck"}
                 </ButtonLink>
@@ -87,7 +95,7 @@ export default function CaseStudyModal({
               <p className="mt-3 max-w-[52ch] leading-[1.7] text-[--cream]/70">{study.about}</p>
 
               <h4 className="mt-12 text-2xl font-semibold text-[--cream]">Design process</h4>
-              <ul className="mt-4 flex max-w-[360px] flex-col gap-3">
+              <ul className="mx-auto mt-4 flex max-w-[360px] flex-col gap-3">
                 {study.process.map((step) => (
                   <li key={step} className="rounded-2xl bg-[--cream] px-5 py-3.5 text-sm text-[--charcole]">
                     {step}
@@ -99,7 +107,7 @@ export default function CaseStudyModal({
         </div>
 
         {/* Right: stacked mockups (scrolls independently) */}
-        <div className="order-1 flex flex-col gap-4 overflow-y-auto bg-[var(--ink)]/[0.04] p-3 md:order-2 md:p-5">
+        <div className="order-1 flex flex-col gap-4 overflow-visible bg-[var(--ink)]/[0.04] p-3 md:order-2 md:overflow-y-auto md:p-5">
           {project.images?.map((src, i) => (
             <img
               key={src}
@@ -113,4 +121,6 @@ export default function CaseStudyModal({
       </div>
     </div>
   );
+
+  return portalRoot ? createPortal(modal, portalRoot) : null;
 }
