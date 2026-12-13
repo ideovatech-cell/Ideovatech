@@ -16,6 +16,18 @@ export default function SmoothScroll() {
       wheelMultiplier: 0.9,
     });
 
+    let modalLockCount = 0;
+    const lockForModal = () => {
+      modalLockCount += 1;
+      if (modalLockCount === 1) lenis.stop();
+    };
+    const unlockForModal = () => {
+      modalLockCount = Math.max(0, modalLockCount - 1);
+      if (modalLockCount === 0) lenis.start();
+    };
+    window.addEventListener("modal-scroll-lock", lockForModal);
+    window.addEventListener("modal-scroll-unlock", unlockForModal);
+
     let raf = requestAnimationFrame(function loop(time) {
       lenis.raf(time);
       raf = requestAnimationFrame(loop);
@@ -37,6 +49,8 @@ export default function SmoothScroll() {
 
     return () => {
       document.removeEventListener("click", onClick);
+      window.removeEventListener("modal-scroll-lock", lockForModal);
+      window.removeEventListener("modal-scroll-unlock", unlockForModal);
       cancelAnimationFrame(raf);
       lenis.destroy();
     };

@@ -58,10 +58,12 @@ export default function ContactModal() {
     const previousOverflow = document.body.style.overflow;
     dialog.showModal();
     document.body.style.overflow = "hidden";
+    window.dispatchEvent(new Event("modal-scroll-lock"));
 
     return () => {
       if (dialog.open) dialog.close();
       document.body.style.overflow = previousOverflow;
+      window.dispatchEvent(new Event("modal-scroll-unlock"));
     };
   }, [isOpen]);
 
@@ -79,6 +81,7 @@ export default function ContactModal() {
     <dialog
       ref={dialogRef}
       aria-labelledby="contact-modal-title"
+      data-lenis-prevent
       className={`fixed inset-0 m-auto max-h-[min(92dvh,720px)] w-[min(960px,calc(100%-24px))] overflow-y-auto rounded-[28px] border-0 bg-[var(--cream)] p-0 text-[var(--charcoal)] shadow-[0_40px_120px_-20px_rgba(0,0,0,0.7)] backdrop:bg-black/70 backdrop:backdrop-blur-md ${noScrollbar}`}
       onCancel={() => setIsOpen(false)}
       onClose={() => setIsOpen(false)}

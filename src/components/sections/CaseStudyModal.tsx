@@ -29,6 +29,7 @@ export default function CaseStudyModal({
     const prevOverflow = document.body.style.overflow;
     const prevFocus = document.activeElement as HTMLElement | null;
     document.body.style.overflow = "hidden";
+    window.dispatchEvent(new Event("modal-scroll-lock"));
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -39,12 +40,14 @@ export default function CaseStudyModal({
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKey);
+      window.dispatchEvent(new Event("modal-scroll-unlock"));
       prevFocus?.focus();
     };
   }, [onClose, onNavigate, portalRoot]);
 
   const modal = (
     <div
+      data-lenis-prevent
       className="case-study-modal fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto overscroll-contain bg-[var(--charcoal)]/[0.55] p-3 backdrop-blur-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:items-center md:p-6"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
@@ -67,7 +70,7 @@ export default function CaseStudyModal({
         </button>
 
         {/* Left: details (its own scroll on desktop) */}
-        <div className="order-2 overflow-visible p-6 text-center md:order-1 md:overflow-y-auto md:p-12">
+        <div data-lenis-prevent className="order-2 overflow-visible p-6 text-center md:order-1 md:overflow-y-auto md:p-12">
           <h3 className="disp text-[#ede6d8] text-5xl">{project.name}</h3>
 
           {study && (
@@ -107,7 +110,7 @@ export default function CaseStudyModal({
         </div>
 
         {/* Right: stacked mockups (scrolls independently) */}
-        <div className="order-1 flex flex-col gap-4 overflow-visible bg-[var(--ink)]/[0.04] p-3 md:order-2 md:overflow-y-auto md:p-5">
+        <div data-lenis-prevent className="order-1 flex flex-col gap-4 overflow-visible bg-[var(--ink)]/[0.04] p-3 md:order-2 md:overflow-y-auto md:p-5">
           {project.images?.map((src, i) => (
             <img
               key={src}

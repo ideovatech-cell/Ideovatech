@@ -29,14 +29,15 @@ export default function Hero() {
         </filter>
         <rect width="100%" height="100%" filter="url(#grain)" />
       </svg>
-       <div
+      <div
         aria-hidden="true"
         className="pointer-events-none absolute top-[-5%] right-[-18%] z-0 hidden! size-[min(980px,130vw)] max-md:top-[2%] max-md:right-[-35%] max-md:block md:block!"
       >
         {/* wide soft halo */}
-        <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.34)_0%,rgba(212,175,55,0.14)_38%,transparent_68%)] blur-2xl" />
+        <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(36,193,237,0.34)_0%,rgba(36,193,237,0.14)_38%,transparent_68%)] blur-2xl" />
+
         {/* brighter core that slowly breathes */}
-        <div className="absolute inset-[24%] rounded-full bg-[radial-gradient(circle,rgba(255,214,102,0.5)_0%,rgba(212,175,55,0.2)_45%,transparent_72%)] blur-3xl [animation:pulse_7s_ease-in-out_infinite] motion-reduce:animate-none" />
+        <div className="absolute inset-[24%] rounded-full bg-[radial-gradient(circle,rgba(36,193,237,0.5)_0%,rgba(36,193,237,0.2)_45%,transparent_72%)] blur-3xl [animation:pulse_7s_ease-in-out_infinite] motion-reduce:animate-none" />
       </div>
         <HeroObject />
 

@@ -9,7 +9,7 @@ export default function Contact() {
   return (
     <section id="contact" className="relative overflow-hidden border-t border-[var(--cream)] pt-[120px] pb-10">
       <ContactModal />
-<div className="pointer-events-none absolute bottom-[-40%] left-[-10%] size-[900px] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.22)_0%,transparent_65%)]" />      <div className="wrap">
+        <div className="pointer-events-none absolute bottom-[-40%] left-[-10%] size-[900px] rounded-full bg-[radial-gradient(circle,rgba(36,193,237,0.22)_0%,transparent_65%)]" />      <div className="wrap">
         <div className="label text-[var(--gold)] mb-7">Get in touch</div>
         <a className="group inline-flex items-center gap-[0.12em] font-[var(--font-display)] text-[clamp(70px,12vw,250px)] leading-[0.9] font-black uppercase transition-colors duration-[350ms] [-webkit-text-stroke:2px_transparent] hover:text-transparent hover:[-webkit-text-stroke-color:var(--ink)]" href="#contact">
           Let&apos;s talk

@@ -11,6 +11,7 @@ import "./globals.css";
 
 import { site } from "@/data/site";
 import SmoothScroll from "@/components/sections/SmoothScroll";
+import SplashScreen from "@/components/sections/SplashScreen";
 
 export const metadata: Metadata = {
   title: site.title,
@@ -19,11 +20,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en" data-scroll-behavior="smooth" data-splash-complete="false">
       <body>
-         <SmoothScroll />
+        <SplashScreen />
+        <SmoothScroll />
         {children}
-        </body>
+      </body>
     </html>
   );
 }

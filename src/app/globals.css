@@ -257,6 +257,32 @@ a {
   stroke-linejoin: round;
 }
 
+html[data-splash-complete="false"] #top * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .section-reveal-item {
+    opacity: 0;
+    transition:
+      opacity 800ms var(--ease-out) 200ms,
+      translate 800ms var(--ease-out) 200ms;
+  }
+
+  .section-reveal-from-left {
+    translate: -32px 0;
+  }
+
+  .section-reveal-from-right {
+    translate: 32px 0;
+  }
+
+  .section-reveal.is-visible .section-reveal-item {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
 /* 6. Accessibility --------------------------------------------------------- */
 @media (max-width: 860px) {
   .sec {
