@@ -1,10 +1,47 @@
+
+"use client";
+
+import { motion } from "framer-motion";
+import Image from "next/image";
+
 import { site } from "@/data/site";
 
 export default function Brand() {
   return (
-    <a className="flex items-center gap-3 font-[var(--font-display)] text-[28px] font-extrabold tracking-[0.03em] uppercase" href="#top">
-      <i className="block size-5 rotate-45 rounded-[2px] bg-[var(--red)] animate-spin [animation-duration:18s]" aria-hidden="true" />
-      {site.name}
-    </a>
+    <div className="relative flex h-[70px] w-[min(62vw,243px)] shrink-0 items-center mx-5 md:mx-0">
+      <motion.div
+        className="brand-wordmark absolute left-0 w-[78%]"
+        initial={{ opacity: 0, x: -15 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.5, delay: 0.7, ease: "easeOut" }}
+      >
+        <Image
+          src="/logot.png"
+          alt={site.name}
+          width={190}
+          height={79}
+          priority
+          className="h-auto w-full object-contain"
+        />
+      </motion.div>
+      <motion.div
+        className="brand-mark absolute left-0 z-10 max-md:left-[78%]"
+        initial={{ opacity: 0, x: 0 }}
+        animate={{ opacity: 1, x: 190 }}
+        transition={{
+          opacity: { duration: 0.1 },
+          x: { duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] },
+        }}
+      >
+        <Image
+          src="/logoml.png"
+          alt=""
+          width={50}
+          height={57}
+          priority
+          className="h-auto w-[min(13vw,50px)] object-contain"
+        />
+      </motion.div>
+    </div>
   );
 }

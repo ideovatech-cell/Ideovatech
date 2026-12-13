@@ -14,9 +14,9 @@ export default function Impact() {
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,230px),1fr))] border-t border-[var(--line)]">
           {stats.map((stat) => (
             <div key={stat.label} className="border-b border-[var(--line)] py-10 pr-7">
-              <span className="block font-[var(--font-display)] text-[clamp(72px,9vw,136px)] font-black leading-[0.9]">
+              <span className="block font-[var(--font-display)] text-[clamp(72px,7vw,136px)] gap-10 font-black leading-[0.9]">
                 {stat.value}
-                {stat.suffix && <em className="not-italic text-[var(--red)]">{stat.suffix}</em>}
+                {stat.suffix && <em className="not-italic text-[var(--blue)]">{stat.suffix}</em>}
               </span>
               <div className="label mt-[14px]">{stat.label}</div>
             </div>

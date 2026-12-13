@@ -26,7 +26,7 @@ export default function HomePage() {
         <About />
         <Services />
         <Impact />
-        <WhyUs />
+        {/* <WhyUs /> */}
         <Process />
         <Results />
         <Pricing />

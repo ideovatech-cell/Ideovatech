@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-
+import Image from "next/image";
+import { site } from "@/data/site";
 import type { MockupVariant } from "@/types";
 
 function fillClass(light: boolean) {
@@ -165,28 +166,14 @@ export default function Mockup({ variant, className }: { variant: MockupVariant;
   const { light = false, row = false, content } = layouts[variant];
 
   return (
-    <div
-      className={[
-        "relative aspect-[4/3] max-w-full overflow-hidden rounded-[var(--radius-sm)] border border-[rgba(28,28,28,0.2)]",
-        light ? "bg-[var(--paper-light)]" : "bg-[var(--charcoal-soft)]",
-        className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
-      aria-hidden="true"
-    >
-      <div className={`flex h-[30px] items-center gap-[6px] border-b px-3 ${lineClass(light)}`}>
-        <b className={`block size-2 rounded-full ${light ? "bg-[rgba(28,28,28,0.15)]" : "bg-[rgba(237,230,216,0.16)]"}`} />
-        <b className={`block size-2 rounded-full ${light ? "bg-[rgba(28,28,28,0.15)]" : "bg-[rgba(237,230,216,0.16)]"}`} />
-        <b className={`block size-2 rounded-full ${light ? "bg-[rgba(28,28,28,0.15)]" : "bg-[rgba(237,230,216,0.16)]"}`} />
-      </div>
-      <div
-        className={`absolute inset-x-0 top-[30px] bottom-0 flex gap-3 overflow-hidden p-[22px] ${
-          row ? "flex-row gap-3.5" : "flex-col"
-        }`}
-      >
-        {content(light)}
-      </div>
-    </div>
+    <div className="flex h-[30px] items-center px-3">
+  <Image
+    src="/logo.png"
+    alt={site.name}
+    width={28}
+    height={28}
+    className="object-contain"
+  />
+</div>
   );
 }

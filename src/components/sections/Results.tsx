@@ -14,18 +14,18 @@ export default function Results() {
           {results.map((result) => (
             <div key={result.client} className={`flex flex-col justify-between gap-6 rounded-[var(--radius-md)] border p-8 ${
               result.featured
-                ? "dark border-[var(--charcoal)] bg-[var(--charcoal)]"
-                : "border-[var(--line)] bg-[var(--paper)]"
+                ? "dark border-[var(--blue)] bg-[var(--blue)]"
+                : "border-[var(--blue)] bg-[var(--cream)] text-[var(--paper)]"
             }`}>
-              <div className="text-[15px] tracking-[0.2em] text-[var(--red)]">{result.amount}</div>
-              <blockquote className="m-0 text-[17px] leading-[1.55]">{result.quote}</blockquote>
-              <div className="flex items-center gap-3.5 text-sm">
-                <span className="flex size-11 items-center justify-center rounded-full bg-[var(--red)] font-bold text-[var(--cream)]" aria-hidden="true">
+              <div className="text-[15px] tracking-[0.2em] font-medium ">{result.amount}</div>
+              <blockquote className="m-0 text-[17px] font-medium leading-[1.55]">{result.quote}</blockquote>
+              <div className="flex items-center md:justify-start justify-center gap-3.5 text-sm">
+                <span className="flex size-11 items-center justify-center rounded-full bg-[var(--paper)] font-bold text-[var(--cream)]" aria-hidden="true">
                   {result.client[0]}
                 </span>
                 <div>
                   <b>{result.client}</b>
-                  <div className="text-[var(--mute)]">{result.industry}</div>
+                  <div className="">{result.industry}</div>
                 </div>
               </div>
             </div>

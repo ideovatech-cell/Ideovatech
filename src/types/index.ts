@@ -13,13 +13,26 @@ export type MockupVariant =
   | "tiles"
   | "columns";
 
-export type WorkCategory = "deck" | "sales" | "corp" | "pub";
+export type WorkCategory = "deck" | "sales" | "corp" | "pub" | "web";
+
+export interface CaseStudy {
+  industry: string;
+  duration: string;
+  about: string;
+  process: string[];
+  caseStudyHref?: string;
+}
 
 export interface Project {
   name: string;
   meta: string;
   category: WorkCategory;
-  mockup: MockupVariant;
+  mockup?: MockupVariant;
+  cover?: string;
+  images?: string[];
+  study?: CaseStudy;
+  url?: string;
+  tint?: string;
 }
 
 export interface Service {

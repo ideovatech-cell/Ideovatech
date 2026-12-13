@@ -10,6 +10,7 @@ import "@fontsource/manrope/700.css";
 import "./globals.css";
 
 import { site } from "@/data/site";
+import SmoothScroll from "@/components/sections/SmoothScroll";
 
 export const metadata: Metadata = {
   title: site.title,
@@ -19,7 +20,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <body>{children}</body>
+      <body>
+         <SmoothScroll />
+        {children}
+        </body>
     </html>
   );
 }

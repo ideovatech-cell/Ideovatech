@@ -1,42 +1,21 @@
 import ButtonLink from "@/components/ui/ButtonLink";
 import SectionHeader from "@/components/ui/SectionHeader";
+import Image from "next/image";
 
-const pillars = [
+// TODO: replace names, photos (and optional LinkedIn links) with the real ones.
+// Put the photos in /public/team/ (portrait, around 800×1000 works best).
+const team = [
   {
-    label: "Strategy",
-    title: "Understand the business",
-    art: (
-      <>
-        <div className="absolute top-6 right-6 left-6 flex flex-col gap-3">
-          <div className="h-3 w-[70%] rounded-[2px] bg-[var(--cream)]" />
-          <div className="h-3 w-[45%] rounded-[2px] bg-[var(--cream)] opacity-40" />
-          <div className="h-3 w-[58%] rounded-[2px] bg-[var(--cream)] opacity-40" />
-        </div>
-        <div className="absolute right-[-20px] bottom-[-30px] size-[120px] rounded-full bg-[var(--red)]" />
-      </>
-    ),
+    role: "Co-founder & CEO",
+    name: "Dabeer Faooqui",
+    img: "/owners/o1.png",
+    href: "", // e.g. "https://www.linkedin.com/in/…"
   },
   {
-    label: "Design",
-    title: "Shape the experience",
-    art: (
-      <div className="absolute inset-6 grid grid-cols-[2fr_1fr] gap-[10px]">
-        <div className="rounded bg-[var(--cream)]" />
-        <div className="rounded bg-[var(--red)]" />
-      </div>
-    ),
-  },
-  {
-    label: "Execution",
-    title: "Build and deliver it",
-    art: (
-      <div className="absolute inset-6 flex items-end gap-[10px]">
-        <div className="h-[30%] flex-1 bg-[var(--cream)] opacity-40" />
-        <div className="h-[55%] flex-1 bg-[var(--cream)] opacity-40" />
-        <div className="h-[75%] flex-1 bg-[var(--cream)] opacity-70" />
-        <div className="h-full flex-1 bg-[var(--red)]" />
-      </div>
-    ),
+    role: "Co-founder & CTO",
+    name: "Abdul Rafay Farooqui",
+    img: "/owners/o1.png",
+    href: "",
   },
 ];
 
@@ -53,25 +32,64 @@ export default function About() {
             entertainment. We bring the same storytelling to websites, interfaces, brands and video.
           </p>
           <div>
-            <ButtonLink href="#services" variant="ink" arrow>
+            <ButtonLink href="#services" variant="gold" arrow>
               Explore our services
             </ButtonLink>
           </div>
         </div>
 
-        <div className="mt-[72px] grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6">
-          {pillars.map((pillar) => (
-            <div
-              key={pillar.label}
-              className="rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--paper)] p-7 transition-transform duration-[450ms] [transition-timing-function:var(--ease-out)] hover:-translate-y-2"
-            >
-              <div className="relative mb-6 h-[150px] overflow-hidden rounded-[10px] bg-[var(--charcoal-soft)]" aria-hidden="true">
-                {pillar.art}
+        <div className="label mt-[72px] mb-6 text-[var(--gold)]">The founders</div>
+
+        <div className="mx-auto grid grid-cols-1 gap-6 min-[640px]:grid-cols-2 lg:max-w-[880px]">
+          {team.map((member) => {
+            const card = (
+              <>
+                <div className="relative h-72 overflow-hidden rounded-[14px] bg-[var(--paper)]">
+                  <Image
+                    src={member.img}
+                    alt={`${member.name}, ${member.role}`}
+                    fill
+                    sizes="(min-width: 640px) 420px, 100vw"
+                    className="object-cover object-top grayscale transition-[filter,transform] duration-[700ms] [transition-timing-function:var(--ease-out)] group-hover:scale-[1.04] group-hover:grayscale-0"
+                  />
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/35 to-transparent"
+                  />
+                </div>
+
+                <div className="mt-6 flex items-end justify-between gap-4">
+                  <div>
+                    <div className="label text-[var(--gold)]">{member.role}</div>
+                    <h3 className="disp m-0 mt-[10px] text-[clamp(30px,3.4vw,40px)] leading-[1.05] text-[var(--paper)]">
+                      {member.name}
+                    </h3>
+                  </div>
+                  {member.href && (
+                    <span
+                      aria-hidden
+                      className="grid size-10 shrink-0 place-items-center rounded-full border border-[var(--paper)]/20 text-[var(--paper)] transition-colors duration-300 group-hover:border-[var(--paper)] group-hover:bg-[var(--paper)] group-hover:text-white"
+                    >
+                      ↗
+                    </span>
+                  )}
+                </div>
+              </>
+            );
+
+            const cls =
+              "group block rounded-[var(--radius-md)] border border-[var(--cream)] bg-white p-5 text-inherit no-underline transition-transform duration-[450ms] [transition-timing-function:var(--ease-out)] hover:-translate-y-2 sm:p-7";
+
+            return member.href ? (
+              <a key={member.role} href={member.href} target="_blank" rel="noopener noreferrer" className={cls}>
+                {card}
+              </a>
+            ) : (
+              <div key={member.role} className={cls}>
+                {card}
               </div>
-              <div className="label red">{pillar.label}</div>
-              <h3 className="disp mt-[10px] text-[38px]">{pillar.title}</h3>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
