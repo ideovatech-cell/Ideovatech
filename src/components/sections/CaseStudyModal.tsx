@@ -70,37 +70,40 @@ export default function CaseStudyModal({
         </button>
 
         {/* Left: details (its own scroll on desktop) */}
-        <div data-lenis-prevent className="order-2 overflow-visible p-6 text-center md:order-1 md:overflow-y-auto md:p-12">
-          <h3 className="disp text-[#ede6d8] text-5xl">{project.name}</h3>
+        <div
+          data-lenis-prevent
+          className="order-2 overflow-visible p-6 text-center md:order-1 md:overflow-y-auto md:p-12 md:text-left [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          <h3 className="disp text-5xl text-[#ede6d8]">{project.name}</h3>
 
           {study && (
             <>
-              <dl className="mt-8 grid grid-cols-1 gap-4 text-[#ede6d8] text-sm min-[480px]:grid-cols-3">
+              <dl className="mt-8 grid grid-cols-1 gap-4 text-sm text-[#ede6d8] min-[480px]:grid-cols-3">
                 {[
                   ["Category", project.meta],
                   ["Industry", study.industry],
                   ["Duration", study.duration],
                 ].map(([k, v]) => (
-                <div key={k}>
-                  <dt className="label text-(--blue)">{k}</dt>
-                  <dd className="ml-0 mt-1 font-semibold text-(--cream)">{v}</dd>
-                </div>
+                  <div key={k}>
+                    <dt className="label text-[var(--blue)]">{k}</dt>
+                    <dd className="mt-1 ml-0 font-semibold text-[var(--cream)]">{v}</dd>
+                  </div>
                 ))}
               </dl>
 
-              <div className="mt-8 flex justify-center">
+              <div className="mt-8 flex justify-center md:justify-start">
                 <ButtonLink href={study.caseStudyHref ?? "#contact"} className="btn--gold" variant="gold" arrow onClick={onClose}>
                   {study.caseStudyHref ? "View full case study" : "Ask for the full deck"}
                 </ButtonLink>
               </div>
 
-              <h4 className="mt-12 text-2xl font-semibold text-[--cream]">About the project</h4>
-              <p className="mt-3 max-w-[52ch] leading-[1.7] text-[--cream]/70">{study.about}</p>
+              <h4 className="mt-12 text-2xl font-semibold text-[var(--cream)]">About the project</h4>
+              <p className="mt-3 max-w-[52ch] leading-[1.7] text-[var(--cream)]/70">{study.about}</p>
 
-              <h4 className="mt-12 text-2xl font-semibold text-[--cream]">Design process</h4>
-              <ul className="mx-auto mt-4 flex max-w-[360px] flex-col gap-3">
+              <h4 className="mt-12 text-2xl font-semibold text-[var(--cream)]">Design process</h4>
+              <ul className="mx-auto mt-4 flex max-w-[360px] list-none flex-col gap-3 p-0 md:mx-0">
                 {study.process.map((step) => (
-                  <li key={step} className="rounded-2xl bg-[--cream] px-5 py-3.5 text-sm text-[--charcole]">
+                  <li key={step} className="rounded-2xl bg-[var(--cream)] px-5 py-3.5 text-sm text-[var(--charcoal)]">
                     {step}
                   </li>
                 ))}
@@ -109,15 +112,18 @@ export default function CaseStudyModal({
           )}
         </div>
 
-        {/* Right: stacked mockups (scrolls independently) */}
-        <div data-lenis-prevent className="order-1 flex flex-col gap-4 overflow-visible bg-[var(--ink)]/[0.04] p-3 md:order-2 md:overflow-y-auto md:p-5">
+        {/* Right: full-length mockup (scrolls independently) */}
+        <div
+          data-lenis-prevent
+          className="order-1 flex flex-col gap-4 overflow-visible bg-[var(--ink)]/[0.04] p-3 md:order-2 md:overflow-y-auto md:p-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {project.images?.map((src, i) => (
             <img
               key={src}
               src={src}
-              alt={`${project.name} slide mockup ${i + 1}`}
-              loading={i < 2 ? "eager" : "lazy"}
-              className="w-full rounded-[20px] object-contain"
+              alt={`${project.name} case study mockups ${i + 1}`}
+              loading="eager"
+              className="block w-full rounded-[20px] object-contain"
             />
           ))}
         </div>

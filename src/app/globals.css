@@ -29,6 +29,10 @@
   @keyframes scroll {
     to { transform: translateX(-50%); }
   }
+  @keyframes testimonial-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
 }
 
 /* ==========================================================================
@@ -174,7 +178,7 @@ a {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 900;
-  line-height: 0.86;
+  line-height: 1;
   letter-spacing: -0.005em;
   text-transform: uppercase;
 }

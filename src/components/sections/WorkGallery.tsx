@@ -24,7 +24,7 @@ function BrowserFrame({ project }: { project: Project }) {
 }
 
 export default function WorkGallery() {
-  const [active, setActive] = useState<Filter>("all");
+  const [active, setActive] = useState<Filter>("deck");
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const visible = active === "all" ? projects : projects.filter((p) => p.category === active);
   const close = useCallback(() => setOpenIndex(null), []);
@@ -59,7 +59,7 @@ export default function WorkGallery() {
         ))}
       </div>
 
-      <div className="grid-auto">
+      <div className="grid grid-cols-2 gap-10">
         {visible.map((project, index) => {
           const hasStudy = Boolean(project.images?.length);
           const isSite = Boolean(project.url) && !hasStudy;

@@ -54,7 +54,7 @@ export default function Hero() {
           </span>
           <span className="block overflow-hidden pt-[0.05em]">
             <span className="inline-block animate-rise [animation-delay:450ms]">
-              <em className="ml-[-0.12em] inline-block bg-[linear-gradient(var(--blue),var(--blue))] bg-[length:100%_100%] bg-[position:0_100%] bg-no-repeat px-[0.12em] text-[var(--cream)] not-italic animate-wipe py-1 [animation-delay:950ms]">remember.</em>
+              <em className="ml-[-0.12em] inline-block bg-[linear-gradient(var(--gold),var(--gold))] bg-[length:100%_100%] bg-[position:0_100%] bg-no-repeat px-[0.12em] text-[var(--cream)] not-italic animate-wipe py-1 [animation-delay:950ms]">remember.</em>
             </span>
           </span>
         </h1>
@@ -75,9 +75,9 @@ export default function Hero() {
             </div>
             <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-[13px] font-medium text-[var(--cream)] md:justify-start justify-center">
               <span>
-                <b className="text-[var(--gold)]">★</b> Founder rated 4.9 on Upwork (160+ reviews)
+                <b className="text-[var(--gold)]"></b> Founder rated 4.9 on Fiverr (300+ reviews)
               </span>
-              <span>Replies within 24 hours</span>
+              <span>Replies within 24 hours </span>
               <span>Clients worldwide</span>
             </div>
           </div>

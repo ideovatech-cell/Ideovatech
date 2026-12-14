@@ -3,18 +3,16 @@ import type { Project, Result, WorkCategory } from "@/types";
 import { websiteProjects } from "./data-snippet";
 
 export const workFilters: { id: "all" | WorkCategory; label: string }[] = [
-  { id: "all", label: "All" },
   { id: "deck", label: "Pitch decks" },
   { id: "web", label: "Websites" },
 ];
 
-// Images live in /public/work/pitchtech/ and are named p1_1, p1_2 … p1_12, p2_1 … (cover: p1, p2 …).
-// Change EXT if you save them as .png / .webp.
-const EXT = "jpg";
+// Images live in /public/work/pitchtech/ — one full-length image per deck: p1_full, p2_full …
+// Covers: p1, p2 … Change EXT if you save them as .png / .webp.
+const EXT = "png";
 const DIR = "/work/pitchtech";
-const cover = (deck: string) => `${DIR}/${deck}.${EXT}`;
-const range = (deck: string, n = 12) =>
-  Array.from({ length: n }, (_, i) => `${DIR}/${deck}_${i + 1}.${EXT}`);
+const cover = (deck: string) => `${DIR}/${deck}.${"jpg"}`;
+const full = (deck: string) => `${DIR}/${deck}_full.${EXT}`;
 
 const process = [
   "Story & narrative structuring",
@@ -30,7 +28,7 @@ const deckProjects: Project[] = [
     meta: "AI GrantTech · Pre-seed deck",
     category: "deck",
     cover: cover("p1"),
-    images: range("p1"),
+    images: ["/work/pitchtech/p1_1.png"],
     study: {
       industry: "AI / GrantTech",
       duration: "2 weeks",
@@ -44,7 +42,7 @@ const deckProjects: Project[] = [
     meta: "Healthcare AI · $100K pre-seed",
     category: "deck",
     cover: cover("p2"),
-    images: range("p2"),
+    images: ["/work/pitchtech/p2_1.png"],
     study: {
       industry: "Healthcare / AI",
       duration: "2 weeks",
@@ -58,7 +56,7 @@ const deckProjects: Project[] = [
     meta: "Media · Concept & sponsorship deck",
     category: "deck",
     cover: cover("p3"),
-    images: range("p3"),
+    images: ["/work/pitchtech/p3_1.png"],
     study: {
       industry: "Media / Sports",
       duration: "2 weeks",
@@ -72,7 +70,7 @@ const deckProjects: Project[] = [
     meta: "Government · Arabic corporate deck",
     category: "deck",
     cover: cover("p4"),
-    images: range("p4"),
+    images: ["/work/pitchtech/p4_1.png"],
     study: {
       industry: "Government / BI",
       duration: "1 week",

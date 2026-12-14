@@ -20,9 +20,9 @@ export default function HomePage() {
       <main>
         <Hero />
         <Marquee />
-        <Clients />
+        {/* <Clients /> */}
         <Work />
-        <CtaBanner />
+        {/* <CtaBanner /> */}
         <About />
         <Services />
         <Impact />

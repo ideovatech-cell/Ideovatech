@@ -22,9 +22,9 @@ export const clients = [
 ];
 
 export const stats: Stat[] = [
-  { value: "$11", suffix: "M+", label: "Raised by pitch deck clients" },
-  { value: "160", suffix: "+", label: "Founder reviews on Upwork" },
-  { value: "4.9", suffix: "★", label: "Founder Upwork rating" },
+  { value: "$39", suffix: "M+", label: "Raised by pitch deck clients" },
+  { value: "500", suffix: "+", label: "Clients on Fiverr" },
+  { value: "4.9", suffix: "★", label: "Founder Fiverr rating" },
   { value: "06", label: "Core services" },
 ];
 

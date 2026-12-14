@@ -8,7 +8,7 @@ const team = [
   {
     role: "Co-founder & CEO",
     name: "Dabeer Faooqui",
-    img: "/owners/o1.png",
+    img: "/owners/dabeer.jpeg",
     href: "", // e.g. "https://www.linkedin.com/in/…"
   },
   {
