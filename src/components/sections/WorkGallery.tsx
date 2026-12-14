@@ -59,7 +59,7 @@ export default function WorkGallery() {
         ))}
       </div>
 
-      <div className="grid grid-cols-2 gap-10">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
         {visible.map((project, index) => {
           const hasStudy = Boolean(project.images?.length);
           const isSite = Boolean(project.url) && !hasStudy;

@@ -11,7 +11,7 @@ export default function Impact() {
           titleWidth={900}
           lede="Fundraising totals cover client investor decks with confirmed raises."
         />
-        <div className="flex flex-wrap justify-between border-t border-[var(--line)]">
+        <div className="flex flex-wrap justify-center md:justify-between border-t border-[var(--line)]">
           {stats.map((stat) => (
             <div key={stat.label} className="border-b border-[var(--line)] py-10 pr-7">
               <span className="block font-[var(--font-display)] text-[clamp(72px,7vw,136px)] gap-10 font-black leading-[0.9]">
