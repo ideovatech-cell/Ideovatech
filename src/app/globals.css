@@ -200,7 +200,6 @@ a {
 }
 
 .lede {
-  max-width: 380px;
   margin: 0;
   color: var(--mute);
   font-size: 15px;

@@ -110,7 +110,7 @@ export default function Navbar() {
                   {link.label}
                 </a>
               ))}
-              <ButtonLink href="#contact" onClick={() => setIsDrawerOpen(false)}>
+              <ButtonLink href="#contact" className="bg-[var(--gold)] text-[var(--cream)] hover:bg-[var(--gold)] hover:text-[var(--cream)]"  onClick={() => setIsDrawerOpen(false)}>
                 Book a call
               </ButtonLink>
             </div>

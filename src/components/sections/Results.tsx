@@ -36,7 +36,7 @@ export default function Results() {
       />
 
       <div className="wrap relative z-10">
-        <div className="grid items-start gap-6 md:grid-cols-[1.1fr_1fr] md:gap-16">
+        <div className=" items-start gap-6 md:gap-16">
           <div>
             <div className="label mb-4 text-[var(--gold)]">● Global reach</div>
             <h2 className="disp m-0 text-[clamp(34px,5vw,64px)] leading-[1.02]">
@@ -49,38 +49,23 @@ export default function Results() {
             projects clear and on schedule across time zones.
           </p>
         </div>
-
-        <div className="mt-10 grid gap-3 md:mt-12 md:grid-cols-3">
-          {info.map((item) => (
-            <div key={item.label} className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 backdrop-blur-md">
-              <div className="label mb-2 text-[var(--cream)]/55">{item.label}</div>
-              <p className="m-0 text-sm leading-relaxed font-medium">{item.text}</p>
-            </div>
-          ))}
-        </div>
       </div>
 
       {/* globe + heading */}
-      <div className="relative -mt-8 flex min-h-[380px] items-end justify-center px-4 md:min-h-[520px]">
-        <Globe className="absolute top-1/2 left-1/2 size-[min(720px,115vw)] -translate-x-1/2 -translate-y-[52%] opacity-90" />
-        <h3 className="disp relative z-10 m-0 pb-6 text-center text-[clamp(26px,3.4vw,40px)] [text-shadow:0_2px_24px_rgba(0,0,0,0.6)]">
-          What clients say about IdeovaTech
-        </h3>
-      </div>
-
-      {/* auto-scrolling reviews */}
-      <div className="relative z-10 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-        <div className="flex w-max items-stretch animate-[testimonial-scroll_90s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none">
-          {[...reviews, ...reviews].map((review, i) => (
+      <div className="relative mt-20 flex min-h-[380px] items-start justify-center px-4 md:min-h-[520px]">
+        <Globe className="absolute top-1/3 left-1/2 size-[min(720px,115vw)] -translate-x-1/2 -translate-y-[52%] opacity-90" />
+        <div className="relative z-10 w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+        <div className="flex w-max items-stretch animate-[testimonial-scroll_120s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none">
+          {[...reviews, ...reviews, ...reviews, ...reviews].map((review, i) => (
             <figure
               key={i}
               aria-hidden={i >= reviews.length}
               className="m-0 flex w-[300px] flex-none pr-5 sm:w-[380px]"
             >
-              <div className="flex w-full flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur-md">
+              <div className="flex w-full flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-white/[0.16] p-6 backdrop-blur-md">
                 <div>
                   <span aria-hidden className="mb-2 block text-4xl leading-none text-[var(--gold)]">“</span>
-                  <blockquote className="m-0 text-sm leading-[1.7] text-[var(--cream)]/85">{review.quote}</blockquote>
+                  <blockquote className="m-0 text-sm leading-[1.7] text-[var(--cream)]">{review.quote}</blockquote>
                 </div>
                 <figcaption className="flex items-center gap-3">
                   <span
@@ -103,6 +88,10 @@ export default function Results() {
           ))}
         </div>
       </div>
+      </div>
+
+      {/* auto-scrolling reviews */}
+      
     </section>
   );
 }

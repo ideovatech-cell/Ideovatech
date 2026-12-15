@@ -23,10 +23,10 @@ export default function About() {
   return (
     <section id="about" className="sec pt-sm">
       <div className="wrap">
-        <SectionHeader label="About us" title="A studio for the ideas you need to pitch, launch and grow." titleWidth={1000} />
+        <SectionHeader label="About us" title="A studio for the ideas you need to pitch, launch and grow."/>
 
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-start gap-x-20 gap-y-8">
-          <p className="m-0 max-w-[640px] text-[20px] text-[var(--mute)]">
+        <div className=" items-start ">
+          <p className="mb-10 text-[20px] text-[var(--mute)]">
             IdeovaTech is based in Karachi and works with clients remotely. Our roots are in investor pitch decks for
             pre-seed and seed-stage startups, with particular depth in SaaS, HealthTech, AdTech, FinTech and
             entertainment. We bring the same storytelling to websites, interfaces, brands and video.

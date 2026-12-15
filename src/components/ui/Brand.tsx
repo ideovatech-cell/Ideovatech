@@ -56,7 +56,7 @@ export default function Brand() {
           width={50}
           height={57}
           priority
-          className="h-auto w-[min(13vw,50px)] object-contain"
+          className="h-auto ml-2 w-[min(13vw,50px)] object-contain"
         />
       </motion.div>
     </div>

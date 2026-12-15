@@ -9,8 +9,7 @@ export default function Pricing() {
         <SectionHeader
           label="Pricing"
           title="Clear scopes. Pick what fits."
-          titleWidth={900}
-          lede="Every project is quoted on its scope. Tell us what you need."
+          lede="Every project is quoted on its scope.Tell us what you need."
         />
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,255px),1fr))] gap-5">
           {plans.map((plan) => (

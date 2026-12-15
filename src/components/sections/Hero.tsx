@@ -54,7 +54,7 @@ export default function Hero() {
           </span>
           <span className="block overflow-hidden pt-[0.05em]">
             <span className="inline-block animate-rise [animation-delay:450ms]">
-              <em className="ml-[-0.12em] inline-block bg-[linear-gradient(var(--gold),var(--gold))] bg-[length:100%_100%] bg-[position:0_100%] bg-no-repeat px-[0.12em] text-[var(--cream)] not-italic animate-wipe py-1 [animation-delay:950ms]">remember.</em>
+              <span className="ml-[-0.12em] inline-block  px-[0.12em] text-[#F29D1E] not-italic animate-wipe py-1 [animation-delay:950ms]">remember.</span>
             </span>
           </span>
         </h1>
