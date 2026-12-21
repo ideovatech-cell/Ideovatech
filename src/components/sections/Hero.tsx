@@ -50,11 +50,11 @@ export default function Hero() {
             <span className="inline-block animate-rise [animation-delay:150ms]">Ideas</span>
           </span>
           <span className="block overflow-hidden pt-[0.05em]">
-            <span className="inline-block animate-rise [animation-delay:300ms]">people</span>
+            <span className="inline-block animate-rise [animation-delay:300ms]">Investors</span>
           </span>
           <span className="block overflow-hidden pt-[0.05em]">
             <span className="inline-block animate-rise [animation-delay:450ms]">
-              <span className="ml-[-0.12em] inline-block  px-[0.12em] text-[#F29D1E] not-italic animate-wipe py-1 [animation-delay:950ms]">remember.</span>
+              <span className="ml-[-0.12em] inline-block  px-[0.12em] text-[#F29D1E] not-italic animate-wipe py-1 [animation-delay:950ms]">Back</span>
             </span>
           </span>
         </h1>
@@ -62,8 +62,7 @@ export default function Hero() {
         <div className=" gap-9 pb-[72px]">
         <div className="max-w-[560px] animate-fade [animation-delay:1s]">
           <p className="mt-16 m-0 mb-8 text-[19px] text-[var(--cream)]">
-              IdeovaTech is a creative and technology studio for startups and growing brands. We write and design
-              investor pitch decks, build websites and product interfaces, shape brands and produce AI-powered video.
+              IdeovaTech is a pitch deck and fundraising advisory for Pre-Seed and Seed founders. We turn initial ideas into investor-ready market research, bottom-up financial models, compelling narratives, and sharp design—backed by websites, UI/UX, and launch video.
             </p>
             <div className="actions md:justify-start justify-center">
               <ButtonLink href="#contact" arrow>

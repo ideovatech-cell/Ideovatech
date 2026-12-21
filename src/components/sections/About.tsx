@@ -23,13 +23,11 @@ export default function About() {
   return (
     <section id="about" className="sec pt-sm">
       <div className="wrap">
-        <SectionHeader label="About us" title="A studio for the ideas you need to pitch, launch and grow."/>
+        <SectionHeader label="About us" title="A fundraising advisory for the ideas you need to validate, pitch, and scale."/>
 
         <div className=" items-start ">
           <p className="mb-10 text-[20px] text-[var(--mute)]">
-            IdeovaTech is based in Karachi and works with clients remotely. Our roots are in investor pitch decks for
-            pre-seed and seed-stage startups, with particular depth in SaaS, HealthTech, AdTech, FinTech and
-            entertainment. We bring the same storytelling to websites, interfaces, brands and video.
+            IdeovaTech works with founders remotely across the USA, the Middle East, and global markets. Our core focus is taking Pre-Seed and Seed startups from an initial concept to a funded round—combining market research, financial modeling, narrative writing, and slide design across SaaS, AI, FinTech, BioTech, and HealthTech. Once your story is locked, we bring that same clarity to your website, product UI/UX, brand, and launch video.
           </p>
           <div>
             <ButtonLink href="#services" variant="gold" arrow>

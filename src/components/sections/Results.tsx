@@ -53,16 +53,16 @@ export default function Results() {
 
       {/* globe + heading */}
       <div className="relative mt-20 flex min-h-[380px] items-start justify-center px-4 md:min-h-[520px]">
-        <Globe className="absolute top-1/3 left-1/2 size-[min(720px,115vw)] -translate-x-1/2 -translate-y-[52%] opacity-90" />
+        <Globe className="absolute top-1/3 left-1/2 size-[min(720px,115vw)] -translate-x-1/2 -translate-y-[52%] opacity-70" />
         <div className="relative z-10 w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-        <div className="flex w-max items-stretch animate-[testimonial-scroll_120s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none">
+        <div className="flex w-max items-stretch animate-[testimonial-scroll_200s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none">
           {[...reviews, ...reviews, ...reviews, ...reviews].map((review, i) => (
             <figure
               key={i}
               aria-hidden={i >= reviews.length}
               className="m-0 flex w-[300px] flex-none pr-5 sm:w-[380px]"
             >
-              <div className="flex w-full flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-white/[0.16] p-6 backdrop-blur-md">
+              <div className="flex w-full flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-black/[0.36] p-6 backdrop-blur-md">
                 <div>
                   <span aria-hidden className="mb-2 block text-4xl leading-none text-[var(--gold)]">“</span>
                   <blockquote className="m-0 text-sm leading-[1.7] text-[var(--cream)]">{review.quote}</blockquote>

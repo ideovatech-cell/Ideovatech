@@ -14,7 +14,7 @@ export default function SectionHeader({ label, title, lede, titleWidth, classNam
     <div className={` items-end justify-between gap-x-12 gap-y-6 md:justify-start justify-center ${className ?? "mb-14"}`}>
       <div>
         {label && <div className="text-[var(--gold)] mb-[18px]">{label}</div>}
-        <h2 className="disp text-[var(--cream)] h2 mb-5" style={{ maxWidth: titleWidth }}>
+        <h2 className="disp text-[var(--cream)] text-7xl mb-5" style={{ maxWidth: titleWidth }}>
           {title}
         </h2>
       </div>

@@ -12,7 +12,7 @@ export default function Services() {
           label="What we do"
           title="Six specialist services. One team."
           titleWidth={900}
-          lede="Start with the service you need now and add others as your project grows."
+          lede="Start with your fundraising narrative and financial model, then add product, web, and launch assets as you grow."
         />
         <div className="border-b border-[var(--line)]">
           {services.map((service, i) => (
