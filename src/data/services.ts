@@ -20,8 +20,8 @@ export const comparisonRows: ComparisonRow[] = [
 ];
 
 export const plans: Plan[] = [
-  { name: "Pitch deck", summary: "Investor and sales presentations.", features: ["Story & slide structure", "Copywriting", "Custom slide design", "Editable files"], cta: "Start a deck", tag: "Core service" },
-  { name: "Website & UI/UX", summary: "Business websites and product interfaces.", features: ["UX flows & prototype", "Custom design", "Responsive build", "Deployment"], cta: "Start a website" },
-  { name: "Brand & video", summary: "Identity and AI-powered content.", features: ["Logo & visual identity", "Marketing materials", "AI UGC videos", "AI commercial videos"], cta: "Start a campaign" },
-  { name: "Ongoing design", summary: "Continued support after delivery.", features: ["Deck updates", "Website edits", "New brand assets", "Fresh video content"], cta: "Talk to us" },
+  { name: "Fundraising & Pitch Deck", summary: "Investor and sales presentations.", features: ["Market research & TAM/SAM/SOM", "Bottom-up financial model", "Narrative & slide copywriting", "Custom design & editable files"], cta: "Start a deck", tag: "Core service" },
+  { name: "Website & UI/UX", summary: "Business websites and product interfaces.", features: ["UX flows & interactive prototype", "Custom design", "Responsive build", "Deployment"], cta: "Start a website" },
+  { name: "Brand & AI Video", summary: "Identity and AI-powered content.", features: ["Logo & visual identity", "Marketing materials", "AI UGC videos", "AI commercial videos"], cta: "Start a campaign" },
+  { name: "Ongoing Support", summary: "Continued support after delivery.", features: ["Investor deck & model updates", "Website edits", "New brand assets", "Fresh video content"], cta: "Talk to us" },
 ];

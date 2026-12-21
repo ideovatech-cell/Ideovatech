@@ -1,12 +1,12 @@
 import type { FaqItem } from "@/types";
 
 export const faqs: FaqItem[] = [
-  { question: "What services do you offer?", answer: "Pitch deck writing and design, presentation design, website development, UI/UX design, AI UGC and AI commercial videos, and branding. You can hire us for one project or ongoing work." },
-  { question: "How long does a project take?", answer: "It depends on scope. A single-service project is quicker than a combined one. We agree a timeline with clear milestones before any work starts." },
-  { question: "How much does a project cost?", answer: "Pricing depends on the service and scope, such as slides, pages, features or videos. Book a call for an exact quote." },
-  { question: "Which tools and technologies do you use?", answer: "For presentations and design: PowerPoint, Canva, Illustrator and Gamma. For websites: mainly Next.js, React, Angular and ASP.NET Core." },
-  { question: "Do you offer support after delivery?", answer: "Yes. Deck revisions, website edits and new brand or video assets can be arranged as ongoing work." },
-  { question: "Can you work with clients remotely?", answer: "Yes. We work remotely with regular check-ins, clear milestones and fast replies across time zones." },
+  { question: "What services do you offer?", answer: "End-to-end Pre-Seed and Seed fundraising advisory—including market research, financial modeling, pitch deck writing, and slide design—plus website development, UI/UX prototyping, branding, and AI launch video." },
+  { question: "Do you build the financial model and research, or just design slides?", answer: "Both. Most design agencies only style text you hand them. We start with bottom-up market research, competitive positioning, and a driver-based financial model before writing and designing a single slide." },
+  { question: "Which stages and industries do you specialize in?</span>", answer: "We specialize in Pre-Seed and Seed startups across SaaS, AI, FinTech, BioTech, and HealthTech, as well as corporate and government advisory decks." },
+  { question: "How long does a project take?", answer: "It depends on scope. A design-only deck is faster than a full research + financial model + deck build. We agree on clear milestones and delivery dates before work starts." },
+  { question: "How much does a project cost?", answer: "Pricing depends on your stage and scope (e.g., deck-only vs. full research, financial model, and design). Book a free 15-minute call for an exact quote." },
+  { question: "Can you work with clients remotely?", answer: "Yes. We work remotely across the USA, the Middle East, Europe, and APAC with regular check-ins, clear milestones, and 24-hour response times." },
 ];
 
 export const contactPromises = [

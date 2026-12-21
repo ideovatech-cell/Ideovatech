@@ -30,9 +30,9 @@ export const stats: Stat[] = [
 ];
 
 export const processSteps: Step[] = [
-  { title: "Align", description: "We define the goal, audience, market context and what success looks like." },
-  { title: "Plan", description: "We map the narrative, content structure, scope and timeline." },
-  { title: "Design", description: "Outlines, wireframes or storyboards first, then full visual design. You review before final production." },
-  { title: "Produce", description: "The approved direction becomes your finished deck, website, brand kit or video." },
-  { title: "Deliver & support", description: "We check, hand over editable or live files, and stay available for updates." },
+  { title: "Research & Align", description: "Audit your idea, market context, competitive moat, and target round." },
+  { title: "Model & Structure", description: "Build bottom-up TAM, 3-to-5 year financial model, and slide arc." },
+  { title: "Write & Wireframe", description: "Jargon-free slide copy and layout wireframes reviewed together." },
+  { title: "Design & Polish", description: "Custom data charts, product visuals, and 90-second scannable slides." },
+  { title: "Deliver & Prep", description: "Editable source files, VC Red-Team Q&A prep, and ongoing updates." },
 ];
