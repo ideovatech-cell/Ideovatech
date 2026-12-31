@@ -18,7 +18,7 @@ export default function Services() {
           {services.map((service, i) => (
             <a key={service.title} className="group relative isolate grid grid-cols-[72px_minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,0.8fr)_56px] items-center gap-x-9 gap-y-5 border-t border-[var(--line)] py-[38px] transition-[padding] duration-[450ms] [transition-timing-function:var(--ease-in-out)] hover:pl-5 hover:text-[var(--cream)] max-[980px]:grid-cols-[44px_minmax(0,1fr)_56px] max-[640px]:grid-cols-[minmax(0,1fr)_auto] max-[640px]:gap-x-4 max-[640px]:gap-y-4 max-[640px]:px-2 max-[640px]:py-7 max-[640px]:hover:pl-0" href="#contact">
               <span aria-hidden="true" className="absolute inset-y-0 -inset-x-7 -z-10 origin-bottom scale-y-0 bg-[var(--gold)] transition-transform duration-[450ms] [transition-timing-function:var(--ease-in-out)] group-hover:scale-y-100" />
-              <span className="font-[var(--font-display)] text-[22px] font-extrabold text-[var(--blue)] transition-colors duration-300 group-hover:text-[var(--cream)] max-[640px]:row-[1] max-[640px]:text-lg">
+              <span className="md:w-28 font-[var(--font-display)] text-[22px] font-extrabold text-[var(--blue)] transition-colors duration-300 group-hover:text-[var(--cream)] max-[640px]:row-[1] max-[640px]:text-lg">
                 {pad(i + 1)} / {pad(services.length)}
               </span>
               <div className="max-[640px]:col-span-full max-[640px]:row-[2]">

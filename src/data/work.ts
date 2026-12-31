@@ -79,6 +79,34 @@ const deckProjects: Project[] = [
       process: ["Content structuring", "RTL layout system", "Data callouts & icons", "Mockups & export"],
     },
   },
+   {
+    name: "Intertwined Biosciences",
+    meta: "Biotech · $1.2M pre-seed deck",
+    category: "deck",
+    cover: cover("p5"),
+    images: [`${DIR}/p5_1.png`],
+    study: {
+      industry: "Biotech / AI",
+      duration: "2 weeks",
+      about:
+        "A pre-seed deck for a biotech using AI to turn evolved disease resistance into therapies. A dark, green-accented system makes complex science easy to follow, from the discovery engine to the liver cirrhosis market, team and raise.",
+      process,
+    },
+  },
+  {
+    name: "Neptun Finance",
+    meta: "FinTech · Solana launchpad deck",
+    category: "deck",
+    cover: cover("p6"),
+    images: [`${DIR}/p6_1.png`],
+    study: {
+      industry: "FinTech / Web3",
+      duration: "2 weeks",
+      about:
+        "An investor deck for a community-driven token launchpad on Solana. A navy and teal system with custom illustrations covers the problem, the solution, revenue model, token advantages and the ask.",
+      process,
+    },
+  },
 ];
 
 export const projects: Project[] = [...deckProjects, ...websiteProjects];

@@ -30,10 +30,10 @@ export default function Faq() {
                 {/* Question */}
                 <div className="flex items-center justify-between gap-6 py-[38px] transition-[padding] duration-[450ms] group-hover:pl-5">
                   <div className="flex items-center gap-9">
-                    <span className="font-[var(--font-display)] text-[22px] font-extrabold text-[var(--cream)]">
-                      {String(i + 1).padStart(2, "0")} /{" "}
+                    <div className="font-[var(--font-display)] text-[22px] font-extrabold text-[var(--cream)]">
+                      {String(i + 1).padStart(2, "0")} / {" "}
                       {String(faqs.length).padStart(2, "0")}
-                    </span>
+                    </div>
 
                     <h3 className="m-0 font-[var(--font-display)] text-[clamp(26px,3vw,38px)] leading-none font-extrabold uppercase text-[var(--cream)] transition-colors duration-300 group-hover:text-[var(--cream)]">
                       {faq.question}

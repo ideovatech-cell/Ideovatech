@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { ArrowIcon } from "@/components/ui/Icons";
 import Mockup from "@/components/ui/Mockup";
+import { projectVerticals, VERTICAL_EVENT, verticalFilters, type VerticalFilter } from "@/data/verticals";
 import { projects, workFilters } from "@/data/work";
 import type { Project } from "@/types";
 
@@ -26,7 +27,23 @@ function BrowserFrame({ project }: { project: Project }) {
 export default function WorkGallery() {
   const [active, setActive] = useState<Filter>("deck");
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const visible = active === "all" ? projects : projects.filter((p) => p.category === active);
+  const [vertical, setVertical] = useState<VerticalFilter>("all");
+  const inCategory = active === "all" ? projects : projects.filter((p) => p.category === active);
+  const visible =
+    active === "deck" && vertical !== "all"
+      ? inCategory.filter((p) => projectVerticals[p.name] === vertical)
+      : inCategory;
+
+  // Lets the hero's specialization card open the matching deck filter.
+  useEffect(() => {
+    const onVertical = (e: Event) => {
+      setActive("deck");
+      setVertical((e as CustomEvent<VerticalFilter>).detail);
+      setOpenIndex(null);
+    };
+    window.addEventListener(VERTICAL_EVENT, onVertical);
+    return () => window.removeEventListener(VERTICAL_EVENT, onVertical);
+  }, []);
   const close = useCallback(() => setOpenIndex(null), []);
   const navigate = useCallback(
     (dir: 1 | -1) =>
@@ -42,7 +59,7 @@ export default function WorkGallery() {
 
   return (
     <>
-      <div className="mb-12 flex flex-wrap gap-[10px]" role="group" aria-label="Filter projects">
+      <div className="mb-5 flex flex-wrap gap-[10px]" role="group" aria-label="Filter projects">
         {workFilters.map((filter) => (
           <button
             key={filter.id}
@@ -51,6 +68,7 @@ export default function WorkGallery() {
             aria-pressed={active === filter.id}
             onClick={() => {
               setActive(filter.id);
+              setVertical("all");
               setOpenIndex(null);
             }}
           >
@@ -59,7 +77,26 @@ export default function WorkGallery() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+      {active === "deck" && (
+        <div className="flex flex-wrap gap-2 border-t border-[var(--line)] pt-5" role="group" aria-label="Filter pitch decks by industry">
+          {verticalFilters.map((v) => (
+            <button
+              key={v.id}
+              type="button"
+              className="cursor-pointer rounded-full border border-[var(--line)] bg-white/[0.04] px-4 py-1.5 text-[12px] font-semibold text-[var(--ink)]/75 transition-colors duration-300 hover:border-[#F29D1E] hover:text-[var(--ink)] aria-pressed:border-[#F29D1E] aria-pressed:bg-[#F29D1E] aria-pressed:text-[#111215]"
+              aria-pressed={vertical === v.id}
+              onClick={() => {
+                setVertical(v.id);
+                setOpenIndex(null);
+              }}
+            >
+              {v.label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-10">
         {visible.map((project, index) => {
           const hasStudy = Boolean(project.images?.length);
           const isSite = Boolean(project.url) && !hasStudy;
@@ -132,6 +169,13 @@ export default function WorkGallery() {
           );
         })}
       </div>
+
+      {visible.length === 0 && (
+        <p className="rounded-[22px] border border-dashed border-[var(--line)] px-6 py-12 text-center text-[var(--ink)]">
+          Samples for this industry are shared on request.{" "}
+          <a href="#contact" className="font-bold text-[#F29D1E]">Ask us</a>
+        </p>
+      )}
 
       {open && <CaseStudyModal project={open} onClose={close} onNavigate={navigate} />}
     </>

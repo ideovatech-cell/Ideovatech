@@ -55,7 +55,7 @@ export default function Results() {
       <div className="relative mt-20 flex min-h-[380px] items-start justify-center px-4 md:min-h-[520px]">
         <Globe className="absolute top-1/3 left-1/2 size-[min(720px,115vw)] -translate-x-1/2 -translate-y-[52%] opacity-70" />
         <div className="relative z-10 w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-        <div className="flex w-max items-stretch animate-[testimonial-scroll_200s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none">
+        <div className="flex w-max items-stretch animate-[testimonial-scroll_100s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none">
           {[...reviews, ...reviews, ...reviews, ...reviews].map((review, i) => (
             <figure
               key={i}
