@@ -18,8 +18,8 @@ export const navLinks: Link[] = [
 ];
 
 export const socialLinks: Link[] = [
-  { label: "Instagram", href: "#contact" },
-  { label: "LinkedIn", href: "#contact" },
+  { label: "Instagram", href: "https://www.instagram.com/ideovatech/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/ideovatech/" },
   { label: "Behance", href: "#contact" },
 ];
 

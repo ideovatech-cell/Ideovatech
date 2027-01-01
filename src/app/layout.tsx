@@ -33,8 +33,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 'Professional pitch deck design, fundraising advisory, website development, and UI/UX for Pre-Seed and Seed startups.',
               sameAs: [
                 'https://twitter.com/ideovatech',
-                'https://linkedin.com/company/ideovatech',
-                'https://instagram.com/ideovatech',
+                'https://www.linkedin.com/company/ideovatech/',
+                'https://www.instagram.com/ideovatech/',
               ],
               contactPoint: {
                 '@type': 'ContactPoint',
