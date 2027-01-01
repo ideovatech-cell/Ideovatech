@@ -12,6 +12,7 @@ import "./globals.css";
 
 import SmoothScroll from "@/components/sections/SmoothScroll";
 import SplashScreen from "@/components/sections/SplashScreen";
+import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 
 export const metadata: Metadata = defaultMetadata;
 
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body>
+        <GoogleAnalytics />
         <SplashScreen />
         <SmoothScroll />
         {children}

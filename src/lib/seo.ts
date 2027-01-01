@@ -88,7 +88,7 @@ export const defaultMetadata: Metadata = {
     },
   },
   verification: {
-    google: 'your-google-search-console-id',
+    google: 'google-site-verification-code-here', // Replace with your actual code from Search Console
     yandex: 'your-yandex-verification',
   },
 };
