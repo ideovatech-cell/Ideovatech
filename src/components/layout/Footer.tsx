@@ -21,12 +21,22 @@ export default function Footer() {
               <h4 className="mb-4 text-xs tracking-[0.18em] text-[var(--cream)] uppercase">{column.title}</h4>
               <ul className="m-0 flex list-none flex-col gap-[10px] p-0 text-[15px]">
                 {column.links.map((link) => {
-                  const isCurrentPage = typeof window !== 'undefined' && window.location.pathname === '/';
-                  const href = isCurrentPage ? link.href : `/${link.href}`;
+                  const isExternal = link.href.startsWith('http');
                   
                   return (
                     <li key={link.label}>
-                      <Link className="hover:text-[var(--gold)]" href={href}>{link.label}</Link>
+                      {isExternal ? (
+                        <a 
+                          className="hover:text-[var(--gold)]" 
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {link.label}
+                        </a>
+                      ) : (
+                        <Link className="hover:text-[var(--gold)]" href={link.href}>{link.label}</Link>
+                      )}
                     </li>
                   );
                 })}
@@ -40,12 +50,23 @@ export default function Footer() {
               <li>{site.email}</li>
               <li>{site.phone}</li>
               {socialLinks.slice(0, 2).map((link) => {
-                const isCurrentPage = typeof window !== 'undefined' && window.location.pathname === '/';
-                const href = isCurrentPage ? link.href : `/${link.href}`;
+                const isExternal = link.href.startsWith('http');
+                const href = isExternal ? link.href : link.href;
                 
                 return (
                   <li key={link.label}>
-                    <Link className="hover:text-[var(--gold)]" href={href}>{link.label}</Link>
+                    {isExternal ? (
+                      <a 
+                        className="hover:text-[var(--gold)]" 
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Link className="hover:text-[var(--gold)]" href={href}>{link.label}</Link>
+                    )}
                   </li>
                 );
               })}
@@ -57,13 +78,25 @@ export default function Footer() {
           <span>© 2026 {site.name}. All rights reserved.</span>
           <span className="flex gap-6 max-[640px]:flex-wrap max-[640px]:justify-center max-[640px]:gap-x-5 max-[640px]:gap-y-2">
             {legalLinks.map((link) => {
-              const isCurrentPage = typeof window !== 'undefined' && window.location.pathname === '/';
-              const href = isCurrentPage ? link.href : `/${link.href}`;
+              const isExternal = link.href.startsWith('http');
               
               return (
-                <Link key={link.label} className="hover:text-[var(--gold)]" href={href}>
-                  {link.label}
-                </Link>
+                <div key={link.label}>
+                  {isExternal ? (
+                    <a 
+                      className="hover:text-[var(--gold)]" 
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link className="hover:text-[var(--gold)]" href={link.href}>
+                      {link.label}
+                    </Link>
+                  )}
+                </div>
               );
             })}
           </span>

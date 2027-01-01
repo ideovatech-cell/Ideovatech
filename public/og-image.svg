@@ -1,0 +1,74 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background gradient -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0a0a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a1a1a;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#D4AF37;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E5C158;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bgGradient)"/>
+  
+  <!-- Decorative elements -->
+  <circle cx="1100" cy="50" r="120" fill="#D4AF37" opacity="0.1"/>
+  <circle cx="100" cy="530" r="150" fill="#24C1ED" opacity="0.05"/>
+  
+  <!-- Left accent line -->
+  <rect x="0" y="0" width="8" height="630" fill="url(#accentGradient)"/>
+  
+  <!-- Main content container -->
+  <rect x="80" y="80" width="1040" height="470" rx="20" fill="rgba(255,255,255,0.03)" stroke="rgba(212,175,55,0.2)" stroke-width="2"/>
+  
+  <!-- Logo/Brand section -->
+  <text x="100" y="150" font-family="Arial, sans-serif" font-size="48" font-weight="900" fill="#D4AF37" letter-spacing="2">
+    IDEOVATECH
+  </text>
+  
+  <!-- Subtitle line -->
+  <line x1="100" y1="175" x2="300" y2="175" stroke="#D4AF37" stroke-width="3"/>
+  
+  <!-- Main headline -->
+  <text x="100" y="250" font-family="Arial, sans-serif" font-size="56" font-weight="bold" fill="#FFFFFF" letter-spacing="-1">
+    Pitch Decks &amp;
+  </text>
+  <text x="100" y="320" font-family="Arial, sans-serif" font-size="56" font-weight="bold" fill="#FFFFFF" letter-spacing="-1">
+    Fundraising Advisory
+  </text>
+  
+  <!-- Description -->
+  <text x="100" y="390" font-family="Arial, sans-serif" font-size="24" fill="#CCCCCC">
+    Pre-Seed & Seed Stage Startups
+  </text>
+  
+  <!-- Right side badges/features -->
+  <g>
+    <!-- Badge 1 -->
+    <rect x="750" y="100" width="300" height="100" rx="12" fill="rgba(36,193,237,0.1)" stroke="rgba(36,193,237,0.3)" stroke-width="2"/>
+    <text x="770" y="135" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#24C1ED">SaaS &amp; AI</text>
+    <text x="770" y="165" font-family="Arial, sans-serif" font-size="16" fill="#AAAAAA">Pitch Deck Design</text>
+    
+    <!-- Badge 2 -->
+    <rect x="750" y="230" width="300" height="100" rx="12" fill="rgba(212,175,55,0.1)" stroke="rgba(212,175,55,0.3)" stroke-width="2"/>
+    <text x="770" y="265" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#D4AF37">HealthTech</text>
+    <text x="770" y="295" font-family="Arial, sans-serif" font-size="16" fill="#AAAAAA">Financial Modeling</text>
+    
+    <!-- Badge 3 -->
+    <rect x="750" y="360" width="300" height="100" rx="12" fill="rgba(100,200,150,0.1)" stroke="rgba(100,200,150,0.3)" stroke-width="2"/>
+    <text x="770" y="395" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#64C896">FinTech</text>
+    <text x="770" y="425" font-family="Arial, sans-serif" font-size="16" fill="#AAAAAA">Investor Strategy</text>
+  </g>
+  
+  <!-- Bottom section -->
+  <text x="100" y="530" font-family="Arial, sans-serif" font-size="20" fill="#24C1ED" font-weight="bold">
+    www.ideovatech.com
+  </text>
+  
+  <!-- Corner accent -->
+  <rect x="1150" y="580" width="50" height="50" fill="#D4AF37" opacity="0.2"/>
+  <rect x="1160" y="590" width="30" height="30" fill="none" stroke="#D4AF37" stroke-width="2"/>
+</svg>

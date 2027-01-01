@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create OG Image</title>
+</head>
+<body>
+  <h1>OG Image Generator</h1>
+  <p>Open this file in a browser and follow the steps below:</p>
+  
+  <canvas id="canvas" width="1200" height="630" style="border: 2px solid #ccc; display: block; margin: 20px 0;"></canvas>
+  
+  <button onclick="generateImage()">Generate & Download</button>
+  
+  <script>
+    function generateImage() {
+      const canvas = document.getElementById('canvas');
+      const ctx = canvas.getContext('2d');
+      
+      // Background gradient
+      const gradient = ctx.createLinearGradient(0, 0, 1200, 630);
+      gradient.addColorStop(0, '#0a0a0a');
+      gradient.addColorStop(1, '#1a1a1a');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, 1200, 630);
+      
+      // Left accent bar
+      ctx.fillStyle = '#D4AF37';
+      ctx.fillRect(0, 0, 8, 630);
+      
+      // Brand name
+      ctx.font = 'bold 48px Arial';
+      ctx.fillStyle = '#D4AF37';
+      ctx.fillText('IDEOVATECH', 100, 120);
+      
+      // Line
+      ctx.strokeStyle = '#D4AF37';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(100, 145);
+      ctx.lineTo(300, 145);
+      ctx.stroke();
+      
+      // Main headline
+      ctx.font = 'bold 64px Arial';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText('Pitch Decks &', 100, 230);
+      ctx.fillText('Fundraising', 100, 310);
+      
+      ctx.fillStyle = '#24C1ED';
+      ctx.fillText('Advisory', 100, 390);
+      
+      // Tagline
+      ctx.font = '24px Arial';
+      ctx.fillStyle = '#CCCCCC';
+      ctx.fillText('Pre-Seed & Seed Stage Startups', 100, 460);
+      
+      // Website
+      ctx.font = 'bold 20px Arial';
+      ctx.fillStyle = '#24C1ED';
+      ctx.fillText('www.ideovatech.com', 100, 530);
+      
+      // Download
+      const link = document.createElement('a');
+      link.href = canvas.toDataURL('image/png');
+      link.download = 'og-image.png';
+      link.click();
+      
+      alert('Image downloaded as og-image.png - Save it to your public folder!');
+    }
+  </script>
+  
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      background: #D4AF37;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #E5C158;
+    }
+  </style>
+</body>
+</html>
