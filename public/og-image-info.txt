@@ -1,0 +1,34 @@
+OG IMAGE REQUIREMENTS
+====================
+
+Replace or create og-image.png with these specifications:
+
+Dimensions: 1200px × 630px
+Format: PNG
+DPI: 72 (for web)
+
+Design Guidelines:
+- Include IdeovaTech branding (logo, colors)
+- Use your brand gold (#D4AF37) prominently
+- Add key messaging: "Pitch Decks & Fundraising Advisory"
+- Keep text readable at small sizes
+- Maintain consistent visual style with your website
+
+Recommended tools:
+- Figma (has 1200x630 OG Image template)
+- Canva
+- Design in Photoshop/Illustrator
+- Use a template generator tool
+
+File Location: /public/og-image.png
+
+Usage:
+- Shown when links are shared on social media
+- Facebook, Twitter, LinkedIn, etc.
+- Critical for social sharing optimization
+
+Fallback:
+- Copy your best service image or hero section screenshot
+- Resize to 1200x630
+- Add text overlay with key message
+- Save as og-image.png in /public

@@ -9,7 +9,7 @@ export default function Process() {
           className="mb-[72px]"
           label="Process"
           title="From first idea to delivery, as one workflow."
-          titleWidth={900}
+          titleWidth={800}
         />
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,210px),1fr))] gap-x-7 gap-y-12">
           {processSteps.map((step, i) => (

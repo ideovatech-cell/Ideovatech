@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { defaultMetadata } from "@/lib/seo";
 
 import "@fontsource/big-shoulders-display/600";
 import "@fontsource/big-shoulders-display/800";
@@ -9,48 +10,47 @@ import "@fontsource/manrope/500.css";
 import "@fontsource/manrope/700.css";
 import "./globals.css";
 
-import { site } from "@/data/site";
 import SmoothScroll from "@/components/sections/SmoothScroll";
 import SplashScreen from "@/components/sections/SplashScreen";
 
-export const metadata: Metadata = {
-  title: site.title,
-  description: site.description,
-  applicationName: site.name,
-  authors: [{ name: site.name }],
-  creator: site.name,
-  publisher: site.name,
-  keywords: [
-    "IdeovaTech",
-    "pitch deck design",
-    "website development",
-    "UI/UX design",
-    "AI video",
-    "branding",
-  ],
-  icons: {
-    icon: "/favicon.png",
-  },
-  openGraph: {
-    type: "website",
-    siteName: site.name,
-    title: site.title,
-    description: site.description,
-  },
-  twitter: {
-    card: "summary",
-    title: site.title,
-    description: site.description,
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+export const metadata: Metadata = defaultMetadata;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-scroll-behavior="smooth" data-splash-complete="false">
+      <head>
+        {/* JSON-LD Organization Schema */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Organization',
+              name: 'IdeovaTech',
+              url: 'https://ideovatech.com',
+              logo: 'https://ideovatech.com/logo.png',
+              description:
+                'Professional pitch deck design, fundraising advisory, website development, and UI/UX for Pre-Seed and Seed startups.',
+              sameAs: [
+                'https://twitter.com/ideovatech',
+                'https://linkedin.com/company/ideovatech',
+                'https://instagram.com/ideovatech',
+              ],
+              contactPoint: {
+                '@type': 'ContactPoint',
+                contactType: 'Sales',
+                email: 'hello@ideovatech.com',
+                availableLanguage: ['en'],
+              },
+              address: {
+                '@type': 'PostalAddress',
+                addressCountry: 'US',
+                addressRegion: 'Global',
+              },
+            }),
+          }}
+        />
+      </head>
       <body>
         <SplashScreen />
         <SmoothScroll />

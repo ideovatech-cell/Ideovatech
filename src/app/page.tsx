@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { generatePageMetadata } from "@/lib/seo";
 import Footer from "@/components/layout/Footer";
 import About from "@/components/sections/About";
 import Clients from "@/components/sections/Clients";
@@ -13,6 +15,26 @@ import Results from "@/components/sections/Results";
 import Services from "@/components/sections/Services";
 import WhyUs from "@/components/sections/WhyUs";
 import Work from "@/components/sections/Work";
+
+export const metadata: Metadata = generatePageMetadata(
+  'Pitch Decks, Websites, UI/UX & Branding for Startups | IdeovaTech',
+  'Professional pitch deck design, fundraising advisory, website development, and UI/UX for Pre-Seed and Seed startups. SaaS, AI, HealthTech, FinTech specialists.',
+  '/',
+  [
+    'pitch deck design',
+    'fundraising advisory',
+    'startup pitch deck',
+    'website development',
+    'UI/UX design',
+    'startup branding',
+    'SaaS pitch deck',
+    'AI pitch deck',
+    'FinTech pitch deck',
+    'HealthTech pitch deck',
+    'Pre-Seed funding',
+    'Seed funding',
+  ]
+);
 
 export default function HomePage() {
   return (

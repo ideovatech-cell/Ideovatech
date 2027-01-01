@@ -23,6 +23,8 @@ export default function ContactModal() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [responseMessage, setResponseMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -74,7 +76,62 @@ export default function ContactModal() {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    // TODO: send the collected enquiry to a configured form service.
+    submitForm();
+  }
+
+  async function submitForm() {
+    setIsLoading(true);
+    setResponseMessage(null);
+
+    try {
+      const data = {
+        name: name.trim(),
+        email: email.trim().toLowerCase(),
+        service: service.trim(),
+        message: message.trim(),
+      };
+
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        setResponseMessage({
+          type: 'success',
+          text: result.message || 'Thank you for your inquiry! We will get back to you soon.',
+        });
+        
+        // Reset form and close after 2 seconds
+        setTimeout(() => {
+          setName("");
+          setEmail("");
+          setMessage("");
+          setService("");
+          setStep(0);
+          setIsOpen(false);
+          setResponseMessage(null);
+        }, 2000);
+      } else {
+        setResponseMessage({
+          type: 'error',
+          text: result.error || 'Something went wrong. Please try again.',
+        });
+      }
+    } catch (error) {
+      console.error('Form submission error:', error);
+      setResponseMessage({
+        type: 'error',
+        text: 'Failed to send your message. Please try again later.',
+      });
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
@@ -263,9 +320,10 @@ export default function ContactModal() {
             <div className="mt-8 flex flex-wrap-reverse items-center justify-between gap-3">
               {step > 0 ? (
                 <button
-                  className="min-h-12 cursor-pointer rounded-full border-0 bg-transparent px-5 font-semibold text-[var(--charcoal)] transition-colors hover:bg-[var(--charcoal)]/10"
+                  className="min-h-12 cursor-pointer rounded-full border-0 bg-transparent px-5 font-semibold text-[var(--charcoal)] transition-colors hover:bg-[var(--charcoal)]/10 disabled:opacity-50"
                   type="button"
                   onClick={() => setStep((currentStep) => currentStep - 1)}
+                  disabled={isLoading}
                 >
                   ← Back
                 </button>
@@ -274,17 +332,36 @@ export default function ContactModal() {
               )}
 
               {step < steps.length - 1 ? (
-                <button className="btn min-h-12 max-[480px]:w-full max-[480px]:justify-center" type="button" onClick={continueToNextStep}>
+                <button 
+                  className="btn min-h-12 max-[480px]:w-full max-[480px]:justify-center disabled:opacity-50" 
+                  type="button" 
+                  onClick={continueToNextStep}
+                  disabled={isLoading}
+                >
                   Continue
                   <span aria-hidden="true">→</span>
                 </button>
               ) : (
-                <button className="btn min-h-12 max-[480px]:w-full max-[480px]:justify-center" type="submit">
-                  Send my enquiry
+                <button 
+                  className="btn min-h-12 max-[480px]:w-full max-[480px]:justify-center disabled:opacity-50" 
+                  type="submit"
+                  disabled={isLoading}
+                >
+                  {isLoading ? 'Sending...' : 'Send my enquiry'}
                   <span aria-hidden="true">→</span>
                 </button>
               )}
             </div>
+
+            {responseMessage && (
+              <div className={`mt-4 p-3 rounded-lg text-sm font-medium ${
+                responseMessage.type === 'success'
+                  ? 'bg-green-100 text-green-800'
+                  : 'bg-red-100 text-red-800'
+              }`}>
+                {responseMessage.text}
+              </div>
+            )}
           </form>
         </div>
       </div>

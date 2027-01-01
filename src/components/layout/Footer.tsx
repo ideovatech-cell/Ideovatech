@@ -1,3 +1,6 @@
+"use client";
+
+import Link from "next/link";
 import Brand from "@/components/ui/Brand";
 import { footerColumns, legalLinks, site, socialLinks } from "@/data/site";
 
@@ -17,11 +20,16 @@ export default function Footer() {
             <div key={column.title}>
               <h4 className="mb-4 text-xs tracking-[0.18em] text-[var(--cream)] uppercase">{column.title}</h4>
               <ul className="m-0 flex list-none flex-col gap-[10px] p-0 text-[15px]">
-                {column.links.map((link) => (
-                  <li key={link.label}>
-                    <a className="hover:text-[var(--gold)]" href={link.href}>{link.label}</a>
-                  </li>
-                ))}
+                {column.links.map((link) => {
+                  const isCurrentPage = typeof window !== 'undefined' && window.location.pathname === '/';
+                  const href = isCurrentPage ? link.href : `/${link.href}`;
+                  
+                  return (
+                    <li key={link.label}>
+                      <Link className="hover:text-[var(--gold)]" href={href}>{link.label}</Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}
@@ -31,11 +39,16 @@ export default function Footer() {
             <ul className="m-0 flex list-none flex-col gap-[10px] p-0 text-[15px] max-[640px]:items-center">
               <li>{site.email}</li>
               <li>{site.phone}</li>
-              {socialLinks.slice(0, 2).map((link) => (
-                <li key={link.label}>
-                  <a className="hover:text-[var(--gold)]" href={link.href}>{link.label}</a>
-                </li>
-              ))}
+              {socialLinks.slice(0, 2).map((link) => {
+                const isCurrentPage = typeof window !== 'undefined' && window.location.pathname === '/';
+                const href = isCurrentPage ? link.href : `/${link.href}`;
+                
+                return (
+                  <li key={link.label}>
+                    <Link className="hover:text-[var(--gold)]" href={href}>{link.label}</Link>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>
@@ -43,11 +56,16 @@ export default function Footer() {
         <div className="flex flex-wrap justify-between gap-x-8 gap-y-4 border-t border-[var(--line)] py-7 pb-10 text-[13px] text-[var(--cream)] max-[640px]:flex-col max-[640px]:items-center max-[640px]:gap-y-4 max-[640px]:py-6 max-[640px]:pb-8 max-[640px]:text-center">
           <span>© 2026 {site.name}. All rights reserved.</span>
           <span className="flex gap-6 max-[640px]:flex-wrap max-[640px]:justify-center max-[640px]:gap-x-5 max-[640px]:gap-y-2">
-            {legalLinks.map((link) => (
-              <a key={link.label} className="hover:text-[var(--gold)]" href={link.href}>
-                {link.label}
-              </a>
-            ))}
+            {legalLinks.map((link) => {
+              const isCurrentPage = typeof window !== 'undefined' && window.location.pathname === '/';
+              const href = isCurrentPage ? link.href : `/${link.href}`;
+              
+              return (
+                <Link key={link.label} className="hover:text-[var(--gold)]" href={href}>
+                  {link.label}
+                </Link>
+              );
+            })}
           </span>
         </div>
       </div>

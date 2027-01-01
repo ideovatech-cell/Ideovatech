@@ -3,6 +3,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { site } from "@/data/site";
@@ -25,7 +26,7 @@ export default function Brand() {
   }, []);
 
   return (
-    <div className="relative flex h-[70px] w-[min(62vw,243px)] shrink-0 items-center mx-5 md:mx-0">
+    <Link href="/" className="relative flex h-[70px] w-[min(62vw,243px)] shrink-0 items-center mx-5 md:mx-0 no-underline">
       <motion.div
         className="brand-wordmark absolute left-0 w-[78%]"
         initial={{ opacity: 0, x: -15 }}
@@ -59,6 +60,6 @@ export default function Brand() {
           className="h-auto ml-2 w-[min(13vw,50px)] object-contain"
         />
       </motion.div>
-    </div>
+    </Link>
   );
 }

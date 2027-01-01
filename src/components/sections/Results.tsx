@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Globe from "./Globe";
+import SectionHeader from "../ui/SectionHeader";
 
 // Taken from the client testimonials PDF. Longer reviews are shortened.
 const reviews = [
@@ -37,17 +38,14 @@ export default function Results() {
 
       <div className="wrap relative z-10">
         <div className=" items-start gap-6 md:gap-16">
-          <div>
-            <div className="label mb-4 text-[var(--gold)]">● Global reach</div>
-            <h2 className="disp m-0 text-[clamp(34px,5vw,64px)] leading-[1.02]">
-              Trusted by startups and brands across the globe.
-            </h2>
-          </div>
-          <p className="m-0 text-base leading-[1.7] text-[var(--cream)]/70 md:pt-8">
-            IdeovaTech works with startups, founders, product teams and growing companies across the USA, the Middle East
+            <SectionHeader
+            label="● Global reach"
+            title="Trusted by startups and brands across the globe."
+            titleWidth={1000}
+            lede="IdeovaTech works with startups, founders, product teams and growing companies across the USA, the Middle East
             and other international markets. Our remote-first workflow keeps pitch deck, website, product and video
-            projects clear and on schedule across time zones.
-          </p>
+            projects clear and on schedule across time zones."
+          />
         </div>
       </div>
 

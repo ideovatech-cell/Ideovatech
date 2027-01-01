@@ -10,6 +10,7 @@ const items: {
   tags: string[];
   color: string;
   icon: string;
+  href: string;
 }[] = [
   {
     id: "saas",
@@ -18,6 +19,7 @@ const items: {
     tags: ["AI moat", "ARR model"],
     color: "#24C1ED",
     icon: "M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z",
+    href: "/saas",
   },
   {
     id: "health",
@@ -26,6 +28,7 @@ const items: {
     tags: ["FDA roadmap", "R&D burn"],
     color: "#F29D1E",
     icon: "M3 12h4l3-7 4 14 3-7h4",
+    href: "/healthtech",
   },
   {
     id: "fintech",
@@ -34,6 +37,7 @@ const items: {
     tags: ["Take rate", "Compliance"],
     color: "#8B9CFF",
     icon: "M4 20V11M10 20V5M16 20v-7M22 20H2",
+    href: "/fintech",
   },
 ];
 
@@ -54,8 +58,7 @@ export default function VerticalSpecializations() {
           {items.map((item) => (
             <li key={item.id}>
               <a
-                href="#work"
-                onClick={() => window.dispatchEvent(new CustomEvent(VERTICAL_EVENT, { detail: item.id }))}
+                href={item.href}
                 style={{ "--accent": item.color } as React.CSSProperties}
                 className="group relative flex gap-4 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-4 lg:py-[clamp(10px,1.7vh,16px)] text-left no-underline transition duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-white/[0.07] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
               >

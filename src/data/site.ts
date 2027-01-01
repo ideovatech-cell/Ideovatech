@@ -5,8 +5,8 @@ export const site = {
   title: "IdeovaTech | Pitch Decks, Websites, UI/UX, AI Video & Branding",
   description:
     "IdeovaTech is a creative and technology studio for startups and growing brands: pitch decks, websites, UI/UX, AI video and branding.",
-  email: "[hello@ideovatech.com]",
-  phone: "[+00 000 0000000]",
+  email: "Ideovatech@gmail.com",
+  phone: "+92 3442323364",
 };
 
 export const navLinks: Link[] = [

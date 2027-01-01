@@ -11,7 +11,7 @@ export default function Services() {
         <SectionHeader
           label="What we do"
           title="Six specialist services. One team."
-          titleWidth={900}
+          titleWidth={700}
           lede="Start with your fundraising narrative and financial model, then add product, web, and launch assets as you grow."
         />
         <div className="border-b border-[var(--line)]">

@@ -1,0 +1,25 @@
+# IdeovaTech robots.txt
+User-agent: *
+Allow: /
+Allow: /saas
+Allow: /healthtech
+Allow: /fintech
+Allow: /verticals
+
+# Disallow crawling of next internal routes
+Disallow: /api/
+Disallow: /_next/
+Disallow: /private/
+
+# Sitemap
+Sitemap: https://ideovatech.com/sitemap.xml
+
+# Crawl delay (optional)
+Crawl-delay: 1
+
+# Specific rules for search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /

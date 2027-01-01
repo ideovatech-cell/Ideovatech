@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 import Brand from "@/components/ui/Brand";
 import ButtonLink from "@/components/ui/ButtonLink";
@@ -51,12 +52,21 @@ export default function Navbar() {
     <nav className="absolute inset-x-0 top-0 z-50 flex w-full items-center justify-between gap-0 bg-transparent px-3 py-5 sm:gap-4 sm:px-6 md:px-16 md:py-7">
       <Brand />
       <div className="hidden flex-wrap items-center gap-x-8 gap-y-2 bg-transparent text-sm font-medium md:flex">
-        {navLinks.map((link) => (
-          <a key={link.href} className="relative py-1 after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[var(--ink)] after:transition-transform after:duration-[350ms] hover:after:scale-x-100 font-medium" href={link.href}>
-            {link.label}
-          </a>
-        ))}
-        <ButtonLink href="#contact" size="sm">
+        {navLinks.map((link) => {
+          const isCurrentPage = typeof window !== 'undefined' && window.location.pathname === '/';
+          const href = isCurrentPage ? link.href : `/${link.href}`;
+          
+          return (
+            <Link 
+              key={link.href} 
+              className="relative py-1 after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[var(--ink)] after:transition-transform after:duration-[350ms] hover:after:scale-x-100 font-medium" 
+              href={href}
+            >
+              {link.label}
+            </Link>
+          );
+        })}
+        <ButtonLink href="/#contact" size="sm">
           Book a call
         </ButtonLink>
       </div>
@@ -100,17 +110,22 @@ export default function Navbar() {
               <span aria-hidden="true">&times;</span>
             </button>
             <div className="flex w-full flex-1 flex-col items-center justify-center gap-7">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  className="text-xl font-semibold"
-                  href={link.href}
-                  onClick={() => setIsDrawerOpen(false)}
-                >
-                  {link.label}
-                </a>
-              ))}
-              <ButtonLink href="#contact" className="bg-[var(--gold)] text-[var(--cream)] hover:bg-[var(--gold)] hover:text-[var(--cream)]"  onClick={() => setIsDrawerOpen(false)}>
+              {navLinks.map((link) => {
+                const isCurrentPage = typeof window !== 'undefined' && window.location.pathname === '/';
+                const href = isCurrentPage ? link.href : `/${link.href}`;
+                
+                return (
+                  <Link
+                    key={link.href}
+                    className="text-xl font-semibold"
+                    href={href}
+                    onClick={() => setIsDrawerOpen(false)}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+              <ButtonLink href="/#contact" className="bg-[var(--gold)] text-[var(--cream)] hover:bg-[var(--gold)] hover:text-[var(--cream)]"  onClick={() => setIsDrawerOpen(false)}>
                 Book a call
               </ButtonLink>
             </div>
