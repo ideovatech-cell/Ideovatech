@@ -4,8 +4,8 @@ import SectionHeader from "../ui/SectionHeader";
 
 // Taken from the client testimonials PDF. Longer reviews are shortened.
 const reviews = [
-  { name: "Ali Alsaeed", company: "Ministry of Finance, Saudi Arabia", img: "/reviews/ali.jfif", quote: "The best of the best ppl I have worked with as the most important thing is time and meeting the deadlines with high quality of work." },
-  { name: "Richard Marques", company: "Revcontent", img: "/reviews/richard.jfif", quote: "Dabeer was great to work with. Communicative, professional, and able to critically think and exceed our needs without me having to hand hold and give him exact specifics. Would definitely use him again in the future." },
+  { name: "Ali Alsaeed", company: "Ministry of Finance, Saudi Arabia", img: "/reviews/ali.jpeg", quote: "The best of the best ppl I have worked with as the most important thing is time and meeting the deadlines with high quality of work." },
+  { name: "Richard Marques", company: "Revcontent", img: "/reviews/richard.jpeg", quote: "Dabeer was great to work with. Communicative, professional, and able to critically think and exceed our needs without me having to hand hold and give him exact specifics. Would definitely use him again in the future." },
   { name: "Azmi Anees", company: "American Halal Foundation", img: "/reviews/azmi.jpeg", quote: "It's always a pleasure working with Dabeer. His professionalism and attention to detail are unmatched—he is extraordinarily diligent, hardworking, and responsive, consistently delivering great work on every project." },
   { name: "Laura Lucas", company: "Latitude Ventures", img: "/reviews/Lauralucaspag.png", quote: "Dabeer is my go-to for all my marketing needs. I've worked with him across several projects, and he consistently delivers exceptional work exactly as requested. He’s fast, collaborative, and someone I continue to trust with ongoing projects." },
   { name: "Sergiu Mandis", company: "Terreus Capital", img: "/reviews/mandis.jpeg", quote: "Dabeer is an excellent listener, he understood quickly our needs. Very few adjustments, smooth work, everything in time and very good quality." },
