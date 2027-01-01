@@ -6,8 +6,8 @@ import { useEffect, useState } from "react";
 import { site } from "@/data/site";
 import SectionRevealObserver from "@/components/ui/SectionRevealObserver";
 
-const LOAD_MS = 1200; // Reduced from 2200ms to 1200ms
-const EXIT_MS = 600; // Reduced from 900ms to 600ms for faster exit
+const LOAD_MS = 2500; // Fixed 3 second display
+const EXIT_MS = 600; // Exit animation duration
 const SPLASH_COMPLETE_EVENT = "splash:complete";
 
 function signalSplashComplete() {
@@ -98,11 +98,13 @@ export default function SplashScreen() {
     const start = performance.now();
     let raf = requestAnimationFrame(function tick(now) {
       const t = Math.min((now - start) / LOAD_MS, 1);
-      setCount(Math.round((1 - Math.pow(1 - t, 3)) * 95));
+      // Smooth progress from 0 to 100
+      setCount(Math.round(t * 100));
       if (t < 1 && !cancelled) raf = requestAnimationFrame(tick);
     });
 
-    void Promise.all([imagesLoaded, wait(LOAD_MS + 100)]).then(async () => {
+    // Fixed 3 second timer - don't wait for images
+    void wait(LOAD_MS).then(async () => {
       if (cancelled) return;
       setCount(100);
       setPhase("exit");
@@ -114,6 +116,12 @@ export default function SplashScreen() {
       setPhase("done");
       setImagesReady(true);
       root.style.overflow = prevOverflow;
+    });
+
+    // Load images in background (don't block splash)
+    void imagesLoaded.then(() => {
+      if (cancelled) return;
+      setImagesReady(true);
     });
 
     return () => {
