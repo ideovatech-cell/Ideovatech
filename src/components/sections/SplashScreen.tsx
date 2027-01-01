@@ -6,8 +6,8 @@ import { useEffect, useState } from "react";
 import { site } from "@/data/site";
 import SectionRevealObserver from "@/components/ui/SectionRevealObserver";
 
-const LOAD_MS = 2200;
-const EXIT_MS = 900; // curtain lift duration
+const LOAD_MS = 1200; // Reduced from 2200ms to 1200ms
+const EXIT_MS = 600; // Reduced from 900ms to 600ms for faster exit
 const SPLASH_COMPLETE_EVENT = "splash:complete";
 
 function signalSplashComplete() {
@@ -102,7 +102,7 @@ export default function SplashScreen() {
       if (t < 1 && !cancelled) raf = requestAnimationFrame(tick);
     });
 
-    void Promise.all([imagesLoaded, wait(LOAD_MS + 250)]).then(async () => {
+    void Promise.all([imagesLoaded, wait(LOAD_MS + 100)]).then(async () => {
       if (cancelled) return;
       setCount(100);
       setPhase("exit");
