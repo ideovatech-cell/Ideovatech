@@ -61,7 +61,7 @@ export default function VerticalHero({ page }: { page: VerticalPageData }) {
                   <ButtonLink href="#contact" arrow>
                     Book a free 15-minute call
                   </ButtonLink>
-                  <a className="ghost" href="#work">
+                  <a className="ghost" href="/#work">
                     See our work
                   </a>
                 </div>
