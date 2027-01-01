@@ -75,7 +75,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-wrap justify-between gap-x-8 gap-y-4 border-t border-[var(--line)] py-7 pb-10 text-[13px] text-[var(--cream)] max-[640px]:flex-col max-[640px]:items-center max-[640px]:gap-y-4 max-[640px]:py-6 max-[640px]:pb-8 max-[640px]:text-center">
-          <span>© 2026 {site.name}. All rights reserved.</span>
+          <span>© 2027 {site.name}. All rights reserved.</span>
           <span className="flex gap-6 max-[640px]:flex-wrap max-[640px]:justify-center max-[640px]:gap-x-5 max-[640px]:gap-y-2">
             {legalLinks.map((link) => {
               const isExternal = link.href.startsWith('http');
